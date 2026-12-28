@@ -11,7 +11,7 @@ Designing and building modern web applications, secure backend systems, and scal
 [](https://www.youtube.com/@abanoubkerols)
 [](mailto:Abanoubkerols@gmail.com)
 
-&lt;/div&gt;
+
 
 ---
 
