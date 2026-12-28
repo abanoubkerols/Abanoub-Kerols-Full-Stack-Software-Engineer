@@ -457,31 +457,37 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark">
+          <article class="p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark flex flex-col">
             <div class="flex items-start justify-between gap-4 mb-3">
               <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                 <i data-lucide="graduation-cap" class="w-5 h-5"></i>
               </div>
               <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Graduated 2019</span>
             </div>
-            <h3 class="text-lg font-semibold mb-1">Higher Technical Institute / Worker University</h3>
-            <p class="text-sm text-emerald-600 dark:text-emerald-400 font-medium mb-3">Technology / Information Systems</p>
-            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Two-year higher technical qualification covering information systems fundamentals and applied technology concepts, forming the academic bridge into full-stack software development.
+            <h3 class="text-lg font-semibold mb-1">Workers University</h3>
+            <p class="text-sm text-emerald-600 dark:text-emerald-400 font-medium mb-2">Technological Electricity</p>
+            <div class="inline-flex self-start items-center gap-1.5 font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 mb-3">
+              <span>Grade: Excellent</span>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mt-auto">
+              Two-year higher technical qualification focused on technological electricity and applied engineering fundamentals, strengthening analytical and systems-level problem-solving.
             </p>
           </article>
 
-          <article class="p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark">
+          <article class="p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark flex flex-col">
             <div class="flex items-start justify-between gap-4 mb-3">
-              <div class="w-9 h-9 rounded-lg bg-zinc-200/70 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 flex items-center justify-center shrink-0">
-                <i data-lucide="wrench" class="w-5 h-5"></i>
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
               </div>
-              <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Earlier Background</span>
+              
             </div>
-            <h3 class="text-lg font-semibold mb-1">Technical Secondary Education</h3>
-            <p class="text-sm text-zinc-700 dark:text-zinc-300 font-medium mb-3">Automotive Mechanics &amp; Electricity</p>
-            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Earlier hands-on vocational background in diagnostics, electrical circuits, and mechanical troubleshooting — habits that directly carry over into systematic debugging.
+            <h3 class="text-lg font-semibold mb-1">Industrial Technical Institute</h3>
+            <p class="text-sm text-emerald-600 dark:text-emerald-400 font-medium mb-2">Mechatronics Major</p>
+            <div class="inline-flex self-start items-center gap-1.5 font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 mb-3">
+              <span>Grade: Excellent</span>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mt-auto">
+              Technical foundation combining mechanics, electronics, diagnostics, and electrical circuits — habits that carry directly into structured debugging and engineering discipline.
             </p>
           </article>
         </div>
@@ -1207,12 +1213,20 @@
         ]
       },
       {
-        role: 'Frontend & Backend Development',
-        org: 'Route Center',
-        period: '2022',
+        role: 'Full Stack Development Course',
+        org: 'Route Academy',
+        period: 'Mar 2022 – Dec 2022',
         bullets: [
-          'Built full-stack web applications using Angular and Node.js.',
-          'Practiced end-to-end integration across client interfaces, APIs, and databases.'
+          'Angular and Node.js.',
+          'Built full-stack web applications with end-to-end integration across frontend, APIs, and databases.'
+        ]
+      },
+      {
+        role: 'Fundamentals of Programming Course',
+        org: 'Route Academy',
+        period: 'Oct 2021 – Jan 2022',
+        bullets: [
+          'C++, OOP, Java, Data Structures, Algorithms, Design Patterns, and SQL.'
         ]
       }
     ];
@@ -2080,12 +2094,12 @@
   ${EXP_FOUNDATIONS.map(e => `<div class="item"><div class="item-head"><span>${e.role} — ${e.org}</span><span>${e.period}</span></div></div>`).join('')}
   <h2>Education</h2>
   <div class="item">
-    <div class="item-head"><span>Higher Technical Institute / Worker University</span><span>Graduated 2019</span></div>
-    <div class="org">Technology / Information Systems (2-year higher technical qualification)</div>
+    <div class="item-head"><span>Workers University</span><span>Graduated 2019</span></div>
+    <div class="org">Technological Electricity — Grade: Excellent</div>
   </div>
   <div class="item">
-    <div class="item-head"><span>Technical Secondary Education</span><span>Earlier Background</span></div>
-    <div class="org">Automotive Mechanics &amp; Electricity</div>
+    <div class="item-head"><span>Industrial Technical Institute</span><span></span></div>
+    <div class="org">Mechatronics Major — Grade: Excellent</div>
   </div>
   <h2>Selected Technical Writing</h2>
   <ul>
@@ -2117,8 +2131,8 @@
         </div>
         <div>
           <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Education</h4>
-          <p class="text-xs"><strong>Higher Technical Institute / Worker University</strong> — Technology / Information Systems (Graduated 2019)</p>
-          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Earlier technical education background in automotive mechanics and electricity.</p>
+          <p class="text-xs"><strong>Workers University</strong> — Technological Electricity · Grade: Excellent <span class="font-mono text-zinc-500">(Graduated 2019)</span></p>
+          <p class="text-xs mt-1"><strong>Industrial Technical Institute</strong> — Mechatronics Major · Grade: Excellent</p>
         </div>
         <div>
           <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Key Technical Stack</h4>
