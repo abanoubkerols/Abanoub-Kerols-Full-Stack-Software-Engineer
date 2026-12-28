@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abanoub Kerols — Full Stack Software Engineer</title>
+  <meta name="description" content="Portfolio of Abanoub Kerols, a Full Stack Software Engineer in Egypt focused on Node.js, Java, Angular, React.js, Next.js, secure authentication systems, backend architecture, and scalable web applications." />
+  <meta name="keywords" content="Abanoub Kerols, Full Stack Software Engineer, Node.js Developer, Angular Developer, React Developer, Backend Developer, Software Engineer Egypt, NestJS, TypeScript, System Design" />
+  <meta name="author" content="Abanoub Kerols" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Abanoub Kerols — Full Stack Software Engineer" />
+  <meta property="og:description" content="Engineering modern web applications, secure authentication architectures, and scalable backend systems with TypeScript, Node.js, Angular, and React." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://abanoubkerolsfullstackwebdeveloper.vercel.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Abanoub Kerols — Full Stack Software Engineer" />
+  <meta name="twitter:description" content="Full Stack Software Engineer | Node.js | Java | Angular | React.js | Next.js" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2310B981' stroke-width='2' stroke-opacity='0.6'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' fill='%23F4F4F5' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            canvas: {
+              dark: '#09090B',
+              light: '#FAFAFA',
+            },
+            surface: {
+              dark: '#111115',
+              light: '#FFFFFF',
+            },
+            elevated: {
+              dark: '#16161C',
+              light: '#F4F4F5',
+            },
+            accent: {
+              DEFAULT: '#10B981',
+              soft: '#059669',
+              muted: 'rgba(16, 185, 129, 0.12)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abanoub Kerols",
+    "jobTitle": "Full Stack Software Engineer",
+    "url": "https://github.com/abanoubkerols",
+    "email": "mailto:Abanoubkerols@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "EG"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/abanoub-kerols/",
+      "https://github.com/abanoubkerols",
+      "https://dev.to/abanoubkerols",
+      "https://www.freecodecamp.org/news/author/Abanoubkerols/",
+      "https://www.youtube.com/@abanoubkerols"
+    ],
+    "knowsAbout": [
+      "Full Stack Web Development",
+      "Node.js",
+      "NestJS",
+      "Angular",
+      "React.js",
+      "Next.js",
+      "Java",
+      "TypeScript",
+      "MongoDB",
+      "Redis",
+      "Software Architecture",
+      "Authentication and Authorization"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html:not(.dark) {
+      color-scheme: light;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 50%, transparent 100%);
+    }
+    html:not(.dark) .grid-bg {
+      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto !important; }
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.25); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(161, 161, 170, 0.45); }
+    .svg-diagram text { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .svg-diagram .sans-text { font-family: 'Inter', system-ui, sans-serif; }
+
+    /* Clean in-page CV print sheet (no window.open popups needed) */
+    #print-cv-sheet { display: none; }
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      body > *:not(#print-cv-sheet) { display: none !important; }
+      #print-cv-sheet {
+        display: block !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 16px 24px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12.5px;
+        line-height: 1.48;
+      }
+      #print-cv-sheet h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.02em; color: #111827; }
+      #print-cv-sheet h2 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #d1d5db; padding-bottom: 3px; margin: 16px 0 8px; color: #065f46; }
+      #print-cv-sheet .subtitle { color: #374151; font-weight: 600; margin-bottom: 4px; font-size: 12px; }
+      #print-cv-sheet .contact { font-size: 11px; color: #4b5563; }
+      #print-cv-sheet .item { margin-bottom: 10px; break-inside: avoid; }
+      #print-cv-sheet .item-head { display: flex; justify-content: space-between; font-weight: 700; gap: 12px; }
+      #print-cv-sheet .org { color: #374151; font-style: italic; font-size: 11.5px; }
+      #print-cv-sheet ul { margin: 3px 0 0 18px; padding: 0; }
+      #print-cv-sheet a { color: #065f46; text-decoration: none; }
+      @page { margin: 12mm; }
+    }
+  </style>
+</head>
+<body class="bg-canvas-light dark:bg-canvas-dark text-zinc-900 dark:text-zinc-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-400">
+
+  <!-- Skip to content -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-emerald-600 focus:text-white focus:rounded-lg">Skip to main content</a>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[90] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-900 text-sm font-medium shadow-xl border border-zinc-800 dark:border-zinc-200">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header id="navbar" class="sticky top-0 z-50 border-b border-zinc-200/70 dark:border-white/[0.07] bg-canvas-light/85 dark:bg-canvas-dark/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-900 font-mono text-xs font-bold flex items-center justify-center border border-zinc-800 dark:border-zinc-300 group-hover:border-emerald-500 transition-colors">AK</span>
+          <span class="font-semibold tracking-tight text-sm sm:text-base whitespace-nowrap">Abanoub Kerols</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-1">
+          <a href="#about" class="nav-link px-3 py-1.5 rounded-lg text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">About</a>
+          <a href="#skills" class="nav-link px-3 py-1.5 rounded-lg text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Skills</a>
+          <a href="#projects" class="nav-link px-3 py-1.5 rounded-lg text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Projects</a>
+          <a href="#architecture" class="nav-link px-3 py-1.5 rounded-lg text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Architecture</a>
+          <a href="#experience" class="nav-link px-3 py-1.5 rounded-lg text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Experience</a>
+          <a href="#writing" class="nav-link px-3 py-1.5 rounded-lg text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Writing</a>
+          <a href="#contact" class="nav-link px-3 py-1.5 rounded-lg text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          </button>
+          <button id="nav-cv-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium border border-zinc-200 dark:border-white/10 hover:border-emerald-500/60 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors whitespace-nowrap">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span>CV</span>
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden p-2 rounded-lg border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-zinc-200 dark:border-white/[0.07] bg-canvas-light dark:bg-canvas-dark px-4 py-4">
+      <nav aria-label="Mobile" class="flex flex-col gap-1">
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5">About</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5">Technical Expertise</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5">Featured Projects</a>
+        <a href="#architecture" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5">Engineering &amp; Architecture</a>
+        <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5">Experience</a>
+        <a href="#education" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5">Education</a>
+        <a href="#writing" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5">Technical Writing</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5">Contact</a>
+        <button id="mobile-cv-btn" type="button" class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 text-white text-sm font-medium">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>View &amp; Download CV</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. Hero Section -->
+    <section id="top" class="relative overflow-hidden border-b border-zinc-200/70 dark:border-white/[0.06]">
+      <div class="grid-bg absolute inset-0 pointer-events-none"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 tracking-wide mb-5">
+            Full Stack Software Engineer · Node.js · Java · Angular · React.js · Next.js
+          </p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.08] mb-6">
+            Engineering Modern Web Applications.
+            <span class="text-zinc-500 dark:text-zinc-400">Building Systems That Scale.</span>
+          </h1>
+          <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl mb-8">
+            I'm Abanoub Kerols, a Full Stack Software Engineer focused on designing and building modern web applications, secure backend systems, and scalable software solutions using JavaScript, TypeScript, Node.js, Java, Angular, and React.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center gap-3 mb-10">
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-900 text-sm font-semibold hover:bg-emerald-600 dark:hover:bg-emerald-400 transition-colors">
+              <span>View Projects</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <button id="hero-cv-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-300 dark:border-white/15 bg-white dark:bg-white/[0.03] text-sm font-medium hover:border-emerald-500/60 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download CV</span>
+            </button>
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-300 dark:border-white/15 bg-white dark:bg-white/[0.03] text-sm font-medium hover:border-zinc-500 dark:hover:border-white/30 transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <!-- Social Links Row -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-sm text-zinc-600 dark:text-zinc-400 pt-6 border-t border-zinc-200 dark:border-white/[0.08]">
+            <a href="https://github.com/abanoubkerols" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/abanoub-kerols/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://www.freecodecamp.org/news/author/Abanoubkerols/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span>freeCodeCamp</span>
+            </a>
+            <a href="https://dev.to/abanoubkerols" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+              <i data-lucide="pen-line" class="w-4 h-4"></i>
+              <span>DEV Community</span>
+            </a>
+            <a href="https://www.youtube.com/@abanoubkerols" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About / Professional Introduction -->
+    <section id="about" class="py-20 sm:py-24 border-b border-zinc-200/70 dark:border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-4">
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-3">01 / Profile</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4">Systems over isolated interfaces.</h2>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Based in Egypt, focused on understanding how software works beneath the surface — from HTTP requests and authentication boundaries to database constraints and production deployment.
+            </p>
+          </div>
+          <div class="lg:col-span-8 space-y-5 text-zinc-700 dark:text-zinc-300 leading-relaxed">
+            <p>
+              My path into software engineering grew out of years of hands-on technical troubleshooting, quality assurance, and mentoring. Starting in technical support, freelance hardware installation, and QA gave me a practical instinct for how real systems fail under unexpected inputs — and why clarity, documentation, and defensive design matter before anything ships.
+            </p>
+            <p>
+              Today, I focus on full-stack web development with a strong emphasis on <strong class="font-semibold text-zinc-900 dark:text-zinc-100">backend engineering, authentication security, API design, and software architecture</strong>. Rather than stopping at making a UI render, I care about the entire request lifecycle: how tokens are issued and rotated, where trust boundaries sit, how MongoDB transactions or unique indexes prevent race conditions, how Redis handles shared temporary state, and how real-time events synchronize across Socket.IO rooms.
+            </p>
+            <p>
+              I write technical deep-dives on <a href="https://www.freecodecamp.org/news/author/Abanoubkerols/" target="_blank" rel="noopener noreferrer" class="underline decoration-emerald-500/50 underline-offset-4 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">freeCodeCamp</a> and <a href="https://dev.to/abanoubkerols" target="_blank" rel="noopener noreferrer" class="underline decoration-emerald-500/50 underline-offset-4 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">DEV Community</a> to break down complex architectural topics — authentication flows, JWT mechanics, WebSockets, and Node.js internals — because explaining a system cleanly is one of the sharpest ways to verify that I genuinely understand it.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div class="p-4 rounded-xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500 mb-2.5"></i>
+                <h3 class="text-sm font-semibold mb-1">Security Boundaries</h3>
+                <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">Server-side validation, RBAC, opaque refresh rotation, reuse detection, and rate limiting.</p>
+              </div>
+              <div class="p-4 rounded-xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark">
+                <i data-lucide="layers" class="w-4 h-4 text-emerald-500 mb-2.5"></i>
+                <h3 class="text-sm font-semibold mb-1">Full-Stack Cohesion</h3>
+                <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">Structured TypeScript across Angular/React clients, NestJS/Express APIs, and databases.</p>
+              </div>
+              <div class="p-4 rounded-xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark">
+                <i data-lucide="radio" class="w-4 h-4 text-emerald-500 mb-2.5"></i>
+                <h3 class="text-sm font-semibold mb-1">Real-Time &amp; State</h3>
+                <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">Room-scoped Socket.IO events, RxJS concurrency locks, and Redis shared temporary state.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Technical Expertise -->
+    <section id="skills" class="py-20 sm:py-24 border-b border-zinc-200/70 dark:border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-3">02 / Technical Expertise</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Organized by engineering layer.</h2>
+          </div>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-md">
+            Core stack centered on TypeScript, Node.js, Angular, React, and MongoDB/Redis, alongside working exposure to Java/Spring and broader infrastructure tooling.
+          </p>
+        </div>
+
+        <!-- Category Filter -->
+        <div id="skill-filters" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter technical skills"></div>
+
+        <!-- Skills Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- 5. Featured Projects -->
+    <section id="projects" class="py-20 sm:py-24 border-b border-zinc-200/70 dark:border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-3">03 / Featured Projects</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Architecture-first case studies.</h2>
+          </div>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-md">
+            Select any project to inspect its system architecture, security model, data flow, engineering decisions, and honest implementation status.
+          </p>
+        </div>
+
+        <!-- Project Filters -->
+        <div id="project-filters" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter projects"></div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 6. Engineering & Architecture -->
+    <section id="architecture" class="py-20 sm:py-24 border-b border-zinc-200/70 dark:border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-3">04 / Engineering &amp; Architecture</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">How the systems actually work internally.</h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
+            Interactive architecture diagrams reflecting the patterns from my Authentication &amp; Authorization system, real-time Socket.IO handbook, and backend services.
+          </p>
+        </div>
+
+        <!-- Diagram Tabs -->
+        <div id="arch-tabs" class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Architecture diagrams"></div>
+
+        <!-- Diagram Canvas Card -->
+        <div class="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark overflow-hidden">
+          <div class="px-5 py-4 border-b border-zinc-200 dark:border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 id="arch-title" class="text-base font-semibold"></h3>
+              <p id="arch-subtitle" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5"></p>
+            </div>
+            <span id="arch-badge" class="self-start sm:self-auto font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"></span>
+          </div>
+          <div id="arch-diagram-container" class="p-4 sm:p-8 overflow-x-auto bg-zinc-50/70 dark:bg-[#0D0D11]"></div>
+          <div id="arch-notes" class="px-5 py-5 border-t border-zinc-200 dark:border-white/[0.07] grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Professional Experience -->
+    <section id="experience" class="py-20 sm:py-24 border-b border-zinc-200/70 dark:border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-3">05 / Experience</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Career history &amp; transferable foundations.</h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
+            Software engineering roles and structured training presented directly alongside earlier technical support, mentoring, and QA experience.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Software Engineering & Mentoring -->
+          <div class="lg:col-span-7">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-5">Software Engineering &amp; Education</h3>
+            <div id="exp-software" class="relative border-l border-zinc-200 dark:border-white/10 pl-6 space-y-8"></div>
+          </div>
+
+          <!-- Earlier Technical & Transferable Experience -->
+          <div class="lg:col-span-5">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-5">Technical Foundations &amp; Support</h3>
+            <div id="exp-foundations" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Education -->
+    <section id="education" class="py-20 sm:py-24 border-b border-zinc-200/70 dark:border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-3">06 / Education</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Academic &amp; technical background.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark">
+            <div class="flex items-start justify-between gap-4 mb-3">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Graduated 2019</span>
+            </div>
+            <h3 class="text-lg font-semibold mb-1">Higher Technical Institute / Worker University</h3>
+            <p class="text-sm text-emerald-600 dark:text-emerald-400 font-medium mb-3">Technology / Information Systems</p>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Two-year higher technical qualification covering information systems fundamentals and applied technology concepts, forming the academic bridge into full-stack software development.
+            </p>
+          </article>
+
+          <article class="p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark">
+            <div class="flex items-start justify-between gap-4 mb-3">
+              <div class="w-9 h-9 rounded-lg bg-zinc-200/70 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300 flex items-center justify-center shrink-0">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Earlier Background</span>
+            </div>
+            <h3 class="text-lg font-semibold mb-1">Technical Secondary Education</h3>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300 font-medium mb-3">Automotive Mechanics &amp; Electricity</p>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Earlier hands-on vocational background in diagnostics, electrical circuits, and mechanical troubleshooting — habits that directly carry over into systematic debugging.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Technical Writing & Articles -->
+    <section id="writing" class="py-20 sm:py-24 border-b border-zinc-200/70 dark:border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-3">07 / Technical Writing</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">In-depth engineering handbooks &amp; guides.</h2>
+          </div>
+          <div class="flex items-center gap-3 text-sm">
+            <a href="https://www.freecodecamp.org/news/author/Abanoubkerols/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+              <span>freeCodeCamp</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+            <span class="text-zinc-300 dark:text-zinc-700">/</span>
+            <a href="https://dev.to/abanoubkerols" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+              <span>DEV Community</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Featured Handbooks -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <a href="https://www.freecodecamp.org/news/how-to-build-a-production-ready-authentication-authorization-system-with-angular-and-nestjs/" target="_blank" rel="noopener noreferrer" class="flex flex-col group p-6 rounded-2xl border border-emerald-500/30 bg-surface-light dark:bg-surface-dark hover:border-emerald-500/60 transition-colors">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3.5">
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Featured Handbook</span>
+              <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">freeCodeCamp · Nov 30, 2026</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold tracking-tight mb-2.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+              How to Build a Production-Ready Authentication &amp; Authorization System with Angular and NestJS
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+              A 30-section architectural handbook covering hybrid auth with in-memory access JWTs, opaque SHA-256 hashed refresh tokens in HttpOnly cookies, rotation and reuse detection, per-device sessions, Angular refresh locks, RBAC guards, CSRF, Redis rate limiting, and MongoDB transactions.
+            </p>
+            <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400">
+              <span>Read handbook on freeCodeCamp</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </span>
+          </a>
+
+          <a href="https://www.freecodecamp.org/news/socket-io-handbook-build-scalable-real-time-systems-with-node-js/" target="_blank" rel="noopener noreferrer" class="flex flex-col group p-6 rounded-2xl border border-emerald-500/30 bg-surface-light dark:bg-surface-dark hover:border-emerald-500/60 transition-colors">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3.5">
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Featured Handbook</span>
+              <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">freeCodeCamp · Dec 18, 2026</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold tracking-tight mb-2.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+              Socket.IO From Fundamentals to Production: Build Scalable Real-Time Systems with Node.js
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+              End-to-end real-time architecture handbook covering WebSockets vs HTTP, rooms &amp; namespaces, JWT handshake auth, IDOR prevention, idempotency, connection recovery, Redis Pub/Sub adapter, Nginx sticky sessions, transactional outbox, NestJS gateways, and atomic Lua rate limiting.
+            </p>
+            <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400">
+              <span>Read handbook on freeCodeCamp</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </span>
+          </a>
+        </div>
+
+        <!-- Published Articles Grid -->
+        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6"></div>
+
+        <!-- Additional Topics on DEV -->
+        <div class="p-5 rounded-xl border border-zinc-200 dark:border-white/[0.07] bg-zinc-50/70 dark:bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+            Additional published deep-dives on DEV Community cover <span class="text-zinc-900 dark:text-zinc-200 font-medium">SSL/TLS, VPS &amp; Reverse Proxies, Nx Monorepos, NPM Internals, Angular i18n, Frontend Accessibility, OWASP Security, SSR &amp; Hydration,</span> and <span class="text-zinc-900 dark:text-zinc-200 font-medium">Web Performance.</span>
+          </p>
+          <a href="https://dev.to/abanoubkerols" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-zinc-300 dark:border-white/15 text-xs font-medium hover:border-emerald-500/60 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+            <span>Browse all articles</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. GitHub / Open Source -->
+    <section id="opensource" class="py-20 sm:py-24 border-b border-zinc-200/70 dark:border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-3">08 / Open Source &amp; GitHub</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Verified public repositories.</h2>
+          </div>
+          <a href="https://github.com/abanoubkerols" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span>github.com/abanoubkerols</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div id="repos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- 11. Contact Section -->
+    <section id="contact" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-3">09 / Contact</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4">Let's talk engineering.</h2>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
+              Open to discussing full-stack software engineering roles, backend architecture problems, technical collaborations, or freelance web application builds.
+            </p>
+
+            <!-- Direct Email -->
+            <div class="p-4 rounded-xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark mb-6">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">Direct Email</p>
+              <div class="flex items-center justify-between gap-3">
+                <a href="mailto:Abanoubkerols@gmail.com" class="font-mono text-sm font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors break-all">Abanoubkerols@gmail.com</a>
+                <button id="copy-email-btn" type="button" aria-label="Copy email address" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-white/10 text-xs hover:border-emerald-500/60 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Profiles -->
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <a href="https://www.linkedin.com/in/abanoub-kerols/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-white/[0.08] hover:border-emerald-500/50 transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4 text-zinc-500"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/abanoubkerols" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-white/[0.08] hover:border-emerald-500/50 transition-colors">
+                <i data-lucide="github" class="w-4 h-4 text-zinc-500"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://dev.to/abanoubkerols" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-white/[0.08] hover:border-emerald-500/50 transition-colors">
+                <i data-lucide="pen-line" class="w-4 h-4 text-zinc-500"></i>
+                <span>DEV.to</span>
+              </a>
+              <a href="https://www.youtube.com/@abanoubkerols" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-white/[0.08] hover:border-emerald-500/50 transition-colors">
+                <i data-lucide="youtube" class="w-4 h-4 text-zinc-500"></i>
+                <span>YouTube</span>
+              </a>
+              <a href="https://www.freecodecamp.org/news/author/Abanoubkerols/" target="_blank" rel="noopener noreferrer" class="col-span-2 flex items-center justify-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-white/[0.08] hover:border-emerald-500/50 transition-colors">
+                <i data-lucide="book-open" class="w-4 h-4 text-zinc-500"></i>
+                <span>freeCodeCamp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Email Composer Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="p-6 sm:p-8 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark space-y-5" novalidate>
+              <div>
+                <h3 class="text-base font-semibold mb-1">Send a message</h3>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400">Prepares an email directly in your default mail client addressed to Abanoubkerols@gmail.com.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Your Name</label>
+                  <input id="contact-name" name="name" type="text" required placeholder="Jane Doe" class="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 dark:border-white/10 bg-white dark:bg-canvas-dark text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-colors" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Your Email</label>
+                  <input id="contact-email" name="email" type="email" required placeholder="jane@company.com" class="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 dark:border-white/10 bg-white dark:bg-canvas-dark text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-colors" />
+                </div>
+              </div>
+              <div>
+                <label for="contact-subject" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Subject</label>
+                <input id="contact-subject" name="subject" type="text" placeholder="Full Stack Engineer role / Project inquiry" class="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 dark:border-white/10 bg-white dark:bg-canvas-dark text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-colors" />
+              </div>
+              <div>
+                <label for="contact-message" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Message</label>
+                <textarea id="contact-message" name="message" rows="4" required placeholder="Tell me about the role, system, or project you're working on..." class="w-full px-3.5 py-2.5 rounded-lg border border-zinc-300 dark:border-white/10 bg-white dark:bg-canvas-dark text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-colors resize-y"></textarea>
+              </div>
+              <div id="contact-error" class="hidden text-xs text-red-500 font-medium"></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Prepare Email</span>
+                </button>
+                <button type="button" id="copy-draft-btn" class="text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 underline underline-offset-4 transition-colors">
+                  Copy message text
+                </button>
+              </div>
+              <div id="contact-ready" class="hidden p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] space-y-3">
+                <p class="text-xs font-medium text-emerald-700 dark:text-emerald-300">Your email is ready. Choose how to send it:</p>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <a id="gmail-compose-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Send via Gmail</span>
+                  </a>
+                  <a id="mailto-compose-link" href="mailto:Abanoubkerols@gmail.com" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-white/15 text-xs font-medium hover:border-emerald-500/60 transition-colors">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    <span>Default Mail App</span>
+                  </a>
+                  <button type="button" id="ready-copy-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-white/15 text-xs font-medium hover:border-emerald-500/60 transition-colors">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copy Message</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Footer -->
+  <footer class="border-t border-zinc-200/80 dark:border-white/[0.07] py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <div class="flex items-center gap-3">
+        <span class="font-mono font-semibold text-zinc-800 dark:text-zinc-200">AK</span>
+        <span>&copy; <span id="footer-year"></span> Abanoub Kerols. Built with clarity and engineering honesty.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#top" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">Top</a>
+        <a href="#projects" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">Projects</a>
+        <a href="#architecture" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">Architecture</a>
+        <a href="https://github.com/abanoubkerols" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/abanoub-kerols/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">LinkedIn</a>
+        <a href="https://www.freecodecamp.org/news/author/Abanoubkerols/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">freeCodeCamp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="hidden fixed inset-0 z-[70] overflow-y-auto modal-backdrop bg-black/70 p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="min-h-full flex items-start justify-center py-4 sm:py-8">
+      <div id="project-modal-panel" class="w-full max-w-4xl rounded-2xl border border-zinc-200 dark:border-white/10 bg-surface-light dark:bg-[#0F0F13] shadow-2xl overflow-hidden">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CV Preview & Download Modal -->
+  <div id="cv-modal" class="hidden fixed inset-0 z-[75] overflow-y-auto modal-backdrop bg-black/70 p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="min-h-full flex items-start justify-center py-4 sm:py-8">
+      <div class="w-full max-w-3xl rounded-2xl border border-zinc-200 dark:border-white/10 bg-surface-light dark:bg-[#0F0F13] shadow-2xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-zinc-200 dark:border-white/[0.08] flex items-center justify-between gap-4">
+          <div>
+            <h2 id="cv-modal-title" class="text-base font-semibold">Abanoub Kerols — Curriculum Vitae</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Generated directly from verified portfolio data. Download as a printable HTML CV or print to PDF.</p>
+          </div>
+          <button id="close-cv-modal" type="button" aria-label="Close CV modal" class="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div id="cv-preview-body" class="p-6 sm:p-8 max-h-[65vh] overflow-y-auto text-sm space-y-6 bg-white dark:bg-[#111116]"></div>
+        <div class="px-6 py-4 border-t border-zinc-200 dark:border-white/[0.08] flex flex-wrap items-center justify-end gap-3 bg-zinc-50 dark:bg-canvas-dark">
+          <button id="download-cv-html" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium transition-colors">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download CV (.html)</span>
+          </button>
+          <button id="print-cv-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-300 dark:border-white/15 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print / Save PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Print Sheet for Reliable PDF Saving -->
+  <div id="print-cv-sheet" aria-hidden="true"></div>
+
+  <script>
+    // =========================================================================
+    // DATA LAYER (Strictly grounded in user input + verified public tool outputs)
+    // =========================================================================
+
+    const PROFILE = {
+      name: 'Abanoub Kerols',
+      title: 'Full Stack Software Engineer | Node.js | Java | Angular | React.js | Next.js',
+      email: 'Abanoubkerols@gmail.com',
+      location: 'Egypt',
+      links: {
+        linkedin: 'https://www.linkedin.com/in/abanoub-kerols/',
+        github: 'https://github.com/abanoubkerols',
+        devto: 'https://dev.to/abanoubkerols',
+        freecodecamp: 'https://www.freecodecamp.org/news/author/Abanoubkerols/',
+        youtube: 'https://www.youtube.com/@abanoubkerols',
+      }
+    };
+
+    const SKILL_CATEGORIES = [
+      {
+        id: 'languages',
+        label: 'Languages',
+        title: 'Programming Languages',
+        icon: 'code-2',
+        note: 'Primary day-to-day work in TypeScript and JavaScript, with foundational & project experience in Java, Python, C++, and SQL.',
+        items: ['TypeScript', 'JavaScript', 'Java', 'Python', 'C++', 'SQL']
+      },
+      {
+        id: 'frontend',
+        label: 'Frontend',
+        title: 'Frontend Engineering',
+        icon: 'layout',
+        note: 'Component architecture, reactive state, HTTP interceptors, accessibility, and responsive interfaces.',
+        items: ['Angular', 'React.js', 'Next.js', 'RxJS', 'NgRx', 'Tailwind CSS', 'HTML5', 'CSS3', 'Bootstrap']
+      },
+      {
+        id: 'backend',
+        label: 'Backend',
+        title: 'Backend Engineering',
+        icon: 'server',
+        note: 'RESTful API design, layered NestJS/Express services, real-time sockets, and Spring ecosystem exposure.',
+        items: ['Node.js', 'NestJS', 'Express.js', 'REST APIs', 'Socket.IO', 'Spring', 'Spring Boot', 'GraphQL']
+      },
+      {
+        id: 'databases',
+        label: 'Databases',
+        title: 'Databases & Storage',
+        icon: 'database',
+        note: 'Schema modeling, unique constraints, transactions, geospatial queries, and Redis ephemeral state.',
+        items: ['MongoDB', 'Redis', 'PostgreSQL', 'MySQL', 'Supabase', 'Neon']
+      },
+      {
+        id: 'architecture',
+        label: 'Architecture',
+        title: 'Architecture & Concepts',
+        icon: 'cpu',
+        note: 'Security boundaries, auth protocols, clean separation of concerns, and maintainable system design.',
+        items: ['Software Architecture', 'System Design', 'Authentication & Authorization', 'JWT', 'RBAC', 'OAuth2', 'API Design', 'Database Design', 'OOP', 'SOLID Principles', 'MVC Architecture', 'Data Structures & Algorithms', 'Microservices Concepts', 'Design Patterns']
+      },
+      {
+        id: 'devops',
+        label: 'DevOps & Tools',
+        title: 'DevOps & Tooling',
+        icon: 'container',
+        note: 'Containerized local stacks, reverse proxies, process management, CI workflows, and cloud hosting.',
+        items: ['Git', 'GitHub', 'Docker', 'Docker Compose', 'Nginx', 'PM2', 'Postman', 'GitHub Actions', 'Vercel', 'Netlify']
+      }
+    ];
+
+    const PROJECTS = [
+      {
+        id: 'auth-system',
+        number: '01',
+        title: 'Production-Ready Authentication & Authorization System',
+        shortTitle: 'Auth & RBAC Architecture',
+        category: 'fullstack',
+        categoryLabel: 'Security & Full Stack',
+        status: 'Verified GitHub Repo',
+        statusType: 'verified',
+        stack: ['Angular 19', 'NestJS 10', 'MongoDB', 'Redis', 'JWT', 'bcrypt'],
+        summary: 'Full-stack hybrid authentication architecture pairing short-lived in-memory access JWTs with rotating opaque refresh tokens in HttpOnly cookies, per-device sessions, reuse detection, RBAC, and Redis rate limiting.',
+        problem: 'Many tutorials store long-lived JWTs in localStorage, skip session tracking, fail to handle concurrent token refreshes, or rely on frontend guards as security boundaries. This system models how authentication and authorization should be separated and layered.',
+        contribution: 'Designed and implemented both the NestJS backend (Auth, Sessions, Users, Redis modules, Guards, Decorators, DTO validation) and the Angular frontend (in-memory AuthService, HTTP interceptor with shareReplay(1) refresh lock, CSRF interceptor, and route guards). Also authored the companion 30-section freeCodeCamp handbook.',
+        features: [
+          'Short-lived JWT access tokens kept strictly in Angular memory (cleared on reload).',
+          'Cryptographically random opaque refresh tokens delivered via HttpOnly, SameSite=Strict cookies (path: /auth).',
+          'SHA-256 hashed refresh tokens stored in MongoDB with replacedBy rotation chains.',
+          'Refresh-token reuse detection that revokes the entire session on replay.',
+          'Per-device Session collection enabling single-device logout and logout-all.',
+          'bcrypt password hashing (cost factor 12) and generic credential error messages.',
+          'NestJS JwtAuthGuard + RolesGuard with @Roles() and @Public() metadata decorators.',
+          'Redis-backed rate-limiting counters for registration, login, and refresh endpoints.',
+          'Global ValidationPipe with whitelist: true and forbidNonWhitelisted: true.'
+        ],
+        architectureSteps: [
+          { layer: 'Client', detail: 'Angular AuthService holds access JWT in memory; authInterceptor attaches Bearer header and uses a refreshInProgress$ lock with shareReplay(1) so concurrent 401s trigger only one /auth/refresh.' },
+          { layer: 'API Layer', detail: 'NestJS enforces DTO validation, explicit allowed-origin CORS with credentials, global JWT authentication, and @Roles() RBAC checks returning strict 401 vs 403 responses.' },
+          { layer: 'Data & State', detail: 'MongoDB stores Users (unique email index), Sessions, and hashed RefreshToken chains (supporting transactions on replica sets). Redis tracks short-lived rate-limit counters.' }
+        ],
+        apiEndpoints: [
+          { method: 'POST', path: '/auth/login', auth: 'Public', desc: 'Verify credentials, create session & refresh token, set cookie.' },
+          { method: 'POST', path: '/auth/refresh', auth: 'Cookie', desc: 'Hash cookie token, check reuse, rotate token, issue new JWT.' },
+          { method: 'POST', path: '/auth/logout', auth: 'JWT', desc: 'Revoke current session and clear refresh cookie.' },
+          { method: 'POST', path: '/auth/logout-all', auth: 'JWT', desc: 'Revoke every active session for the authenticated user.' },
+          { method: 'GET', path: '/auth/me', auth: 'JWT', desc: 'Return authenticated user claims from verified token.' },
+          { method: 'GET', path: '/auth/sessions', auth: 'JWT', desc: 'List active sessions for the current user.' },
+          { method: 'GET', path: '/auth/users', auth: 'Admin RBAC', desc: 'Admin-only endpoint guarded by JwtAuthGuard + RolesGuard.' }
+        ],
+        securityNotes: [
+          'Honest implementation status (from repo README): This is a development/reference architecture. A double-submit CsrfGuard exists alongside the Angular CSRF interceptor, but the guard must be wired and tested in the NestJS app before relying on CSRF enforcement in production.',
+          'Cookies use SameSite=Strict and enable Secure when NODE_ENV=production; cross-site deployments require explicit cookie and Origin validation.',
+          'Multi-document MongoDB rotation transactions require a replica set deployment.'
+        ],
+        challenges: [
+          'Preventing refresh-token race conditions when 5 dashboard API calls return 401 simultaneously — solved via a single shared Observable refresh lock on the client and atomic conditional updates on the server.',
+          'Avoiding user enumeration during login while preventing race-condition duplicate signups via MongoDB unique indexes (handling error code 11000 cleanly as HTTP 409 Conflict).'
+        ],
+        links: {
+          github: 'https://github.com/abanoubkerols/Authentication-AuthorizationSystemWithAngularAndNestJS',
+          article: 'https://www.freecodecamp.org/news/how-to-build-a-production-ready-authentication-authorization-system-with-angular-and-nestjs/'
+        }
+      },
+      {
+        id: 'food-delivery-backend',
+        number: '02',
+        title: 'Food Delivery Backend',
+        shortTitle: 'Food Delivery API',
+        category: 'backend',
+        categoryLabel: 'Backend Engineering',
+        status: 'Verified GitHub Repo',
+        statusType: 'verified',
+        stack: ['Node.js', 'Express', 'MongoDB', 'Redis', 'JWT', 'Stripe', 'Geospatial'],
+        summary: 'Backend REST API for food delivery combining JWT authentication, a Redis token blacklist for logout revocation, Stripe payment integration, and MongoDB geospatial queries.',
+        problem: 'Delivery platforms require reliable backend business logic spanning location-aware restaurant discovery, stateless token revocation when users log out, and safe payment integration.',
+        contribution: 'Architected the Express REST API, designed MongoDB schemas and geospatial query operations, integrated Redis for JWT blacklisting, and connected Stripe payment workflows.',
+        features: [
+          'REST API architecture with clear separation of routes, controllers, and business logic.',
+          'JWT authentication paired with a Redis-based token blacklist for immediate invalidation.',
+          'Stripe payment integration for checkout flows.',
+          'MongoDB geospatial queries for location-based lookups.',
+          'Structured database operations and error handling.'
+        ],
+        architectureSteps: [
+          { layer: 'API Gateway', detail: 'Express middleware pipeline validates requests, checks JWT validity, and queries the Redis blacklist before executing handlers.' },
+          { layer: 'Payments', detail: 'Integrates Stripe for processing order payments without handling raw card credentials directly.' },
+          { layer: 'Data Stores', detail: 'MongoDB handles relational documents and geospatial indexing; Redis stores ephemeral blacklisted JWT entries with TTL.' }
+        ],
+        apiEndpoints: [],
+        securityNotes: [
+          'Adding a Redis JWT blacklist mitigates the core trade-off of stateless JWTs by enabling revocation before expiration.',
+          'Redis keys carry TTL matching the remaining token lifetime so memory stays bounded.'
+        ],
+        challenges: [
+          'Balancing low-latency JWT validation against immediate revocation via Redis lookup.',
+          'Modeling location-aware queries cleanly inside MongoDB.'
+        ],
+        links: {
+          github: 'https://github.com/abanoubkerols/APIsFoodDelivery-EcommerceUsingNode.js'
+        }
+      },
+      {
+        id: 'saas-app',
+        number: '03',
+        title: 'SaaS Application',
+        shortTitle: 'MERN AI SaaS App',
+        category: 'fullstack',
+        categoryLabel: 'Full Stack SaaS',
+        status: 'Verified GitHub Repo',
+        statusType: 'verified',
+        stack: ['MongoDB', 'Express', 'React', 'Node.js', 'Stripe', 'OpenAI API'],
+        summary: 'A MERN-stack SaaS application integrating user management, Stripe billing workflows, and OpenAI API capabilities behind a unified backend.',
+        problem: 'Modern SaaS products must coordinate user accounts, external AI API calls (keeping API keys strictly server-side), and subscription/payment processing reliably.',
+        contribution: 'Developed the full-stack MERN integration connecting React views to Express endpoints that orchestrate user management, Stripe payments, and OpenAI API requests.',
+        features: [
+          'SaaS application structure with user account management.',
+          'Stripe payment integration.',
+          'Server-side OpenAI API integration protecting API secrets.',
+          'Cohesive React frontend and Node.js/Express backend communication.'
+        ],
+        architectureSteps: [
+          { layer: 'React Client', detail: 'Provides user flows for account interaction, AI feature requests, and billing triggers.' },
+          { layer: 'Node / Express', detail: 'Brokers all OpenAI and Stripe API calls server-side so secret keys never reach the browser.' },
+          { layer: 'MongoDB', detail: 'Persists user records and application data.' }
+        ],
+        apiEndpoints: [],
+        securityNotes: [
+          'OpenAI and Stripe secret keys remain strictly in backend environment variables, never exposed in frontend bundles.'
+        ],
+        challenges: [
+          'Handling asynchronous external API latency from OpenAI cleanly between backend routes and frontend UI states.'
+        ],
+        links: {
+          github: 'https://github.com/abanoubkerols/SAAS-Project-using-MERN-with-Stripe-and-ChatGPT-API'
+        }
+      },
+      {
+        id: 'trello-realtime',
+        number: '04',
+        title: 'Trello-like Real-Time Application',
+        shortTitle: 'Collaborative Board',
+        category: 'realtime',
+        categoryLabel: 'Real-Time App',
+        status: 'Verified GitHub Repo',
+        statusType: 'verified',
+        stack: ['Angular', 'TypeScript', 'Node.js', 'Socket.IO'],
+        summary: 'An event-driven collaborative task board synchronizing user actions across connected clients in real time using Angular, Node.js, and Socket.IO.',
+        problem: 'Static task boards go stale immediately when multiple users interact simultaneously. Keeping boards consistent requires event-driven state broadcasting.',
+        contribution: 'Implemented the Angular/TypeScript board interface and Node.js Socket.IO server managing event emission, broadcasting, and frontend/backend synchronization.',
+        features: [
+          'Real-time bidirectional communication via Socket.IO.',
+          'Event-driven interactions updating connected clients without manual refresh.',
+          'Collaborative board workflow synchronization between Angular and Node.js.'
+        ],
+        architectureSteps: [
+          { layer: 'Client Events', detail: 'Angular dispatches user interactions as named Socket.IO events.' },
+          { layer: 'Event Server', detail: 'Node.js processes incoming events and broadcasts synchronized updates to connected clients.' }
+        ],
+        apiEndpoints: [],
+        securityNotes: [
+          'Explicit event naming prevents arbitrary payload handling on the WebSocket channel.'
+        ],
+        challenges: [
+          'Avoiding duplicate UI updates when reconciling optimistic local state with echoed broadcast events.'
+        ],
+        links: {
+          github: 'https://github.com/abanoubkerols/TrelloProjectUsingAngularNode.jsSocket.io'
+        }
+      },
+      {
+        id: 'movie-review',
+        number: '05',
+        title: 'Movie Review Application',
+        shortTitle: 'Movie Review (MERN)',
+        category: 'fullstack',
+        categoryLabel: 'Full Stack CRUD',
+        status: 'Verified GitHub Repo',
+        statusType: 'verified',
+        stack: ['MongoDB', 'Express', 'React', 'Node.js'],
+        summary: 'A full-stack MERN application demonstrating structured CRUD operations, REST API design, MongoDB persistence, and clean frontend/backend integration.',
+        problem: 'A practical full-stack foundation for managing relational movie and user review data across a decoupled React client and Express API.',
+        contribution: 'Built REST API routes with Express and MongoDB alongside the React interface handling full create, read, update, and delete workflows.',
+        features: [
+          'Full-stack CRUD operations for movies and reviews.',
+          'REST API design with Express.js.',
+          'MongoDB database integration.',
+          'Clean separation between React client and Node.js backend.'
+        ],
+        architectureSteps: [
+          { layer: 'Frontend', detail: 'React client renders movie listings and review forms, communicating over REST.' },
+          { layer: 'Backend & DB', detail: 'Express routes validate and execute CRUD operations against MongoDB.' }
+        ],
+        apiEndpoints: [],
+        securityNotes: [],
+        challenges: [
+          'Keeping frontend state consistent after create, update, and delete operations across REST calls.'
+        ],
+        links: {
+          github: 'https://github.com/abanoubkerols/MovieReviewAppMERNStack'
+        }
+      },
+      {
+        id: 'food-mine',
+        number: '06',
+        title: 'Food Mine',
+        shortTitle: 'Food Mine App',
+        category: 'fullstack',
+        categoryLabel: 'Full Stack App',
+        status: 'Verified GitHub Repo',
+        statusType: 'verified',
+        stack: ['React.js', 'Node.js', 'JavaScript'],
+        summary: 'A full-stack food web application built with React.js and Node.js. Source code is publicly available on GitHub.',
+        problem: 'Building an end-to-end food browsing and ordering workflow across frontend views and backend services.',
+        contribution: 'Full-stack development integrating a React.js client with a Node.js backend.',
+        features: [
+          'End-to-end food-focused full-stack application flow.',
+          'React.js frontend integrated with Node.js backend.'
+        ],
+        architectureSteps: [],
+        apiEndpoints: [],
+        securityNotes: [],
+        challenges: [],
+        links: {
+          github: 'https://github.com/abanoubkerols/FoodMineReact.jsNode.js'
+        }
+      },
+      {
+        id: 'mean-stack-app',
+        number: '07',
+        title: 'MEAN Stack Application (Angular + Node.js)',
+        shortTitle: 'MEAN Stack App',
+        category: 'fullstack',
+        categoryLabel: 'Full Stack (MEAN)',
+        status: 'Verified GitHub Repo',
+        statusType: 'verified',
+        stack: ['Angular', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'JWT', 'bcrypt'],
+        summary: 'Full-stack MEAN food ordering web application combining an Angular frontend (routing, guards, reactive forms, interceptors, HttpClient) with a Node.js, Express, and MongoDB backend secured with JWT and bcrypt.',
+        problem: 'Building an end-to-end food ordering experience that cleanly separates frontend navigation, reactive form validation, and HTTP token handling from backend persistence and authentication.',
+        contribution: 'Built both the Angular frontend (frontEnd/) and the Node.js/Express backend (BackEnd/) in TypeScript/JavaScript and deployed the application.',
+        features: [
+          'Angular client-side routing with route guards protecting authenticated views.',
+          'Angular reactive forms and dedicated service layer using HttpClient.',
+          'Angular HTTP interceptor handling outgoing requests.',
+          'Node.js & Express backend connected to MongoDB.',
+          'Authentication powered by JWT and bcrypt password hashing.'
+        ],
+        architectureSteps: [
+          { layer: 'Angular Frontend', detail: 'frontEnd/ organizes routing, route guards, reactive forms, services, HttpClient, and HTTP interceptors.' },
+          { layer: 'Express Backend', detail: 'BackEnd/ runs Node.js + Express handling API logic, bcrypt password verification, and JWT authentication.' },
+          { layer: 'MongoDB', detail: 'Stores application documents and user records.' }
+        ],
+        apiEndpoints: [],
+        securityNotes: [
+          'Passwords are hashed using bcrypt rather than stored as plaintext.',
+          'JWT authentication protects API requests alongside Angular route guards for client navigation.'
+        ],
+        challenges: [
+          'Coordinating Angular HTTP interceptors and route guards cleanly with JWT-authenticated Express endpoints.'
+        ],
+        links: {
+          github: 'https://github.com/abanoubkerols/Angular-Node.js-Project',
+          demo: 'https://meanstackapp.onrender.com/'
+        }
+      },
+      {
+        id: 'video-game-clip-store',
+        number: '08',
+        title: 'Video Game Clip Store',
+        shortTitle: 'Game Clip Store',
+        category: 'fullstack',
+        categoryLabel: 'Angular & Firebase',
+        status: 'Verified GitHub Repo',
+        statusType: 'verified',
+        stack: ['Angular', 'TypeScript', 'Firebase', 'Tailwind CSS', 'Cypress', 'Karma'],
+        summary: 'Full-stack video game clip sharing application built with Angular and Firebase supporting uploading, editing, displaying, and deleting video clips.',
+        problem: 'Organizing and managing user-uploaded gaming video clips requires guarded navigation, structured reactive forms, and cloud-backed video management workflows.',
+        contribution: 'Built the Angular + Firebase application covering clip CRUD workflows, routing, guards, services, reactive forms, custom pipes, and directives.',
+        features: [
+          'Upload Video workflow.',
+          'Show Video playback and viewing.',
+          'Edit Video metadata management.',
+          'Delete Video management.',
+          'Angular routing, route guards, services, reactive forms, pipes, and directives.'
+        ],
+        architectureSteps: [
+          { layer: 'Angular Client', detail: 'Structured around routing, guards, services, reactive forms, pipes, and custom directives styled with Tailwind CSS.' },
+          { layer: 'Firebase Backend', detail: 'Provides cloud backend services supporting clip storage and management workflows.' },
+          { layer: 'Testing & Config', detail: 'Repository includes Cypress (cypress.config.ts) and Karma (karma.conf.js) configuration alongside CORS settings (cors.json).' }
+        ],
+        apiEndpoints: [],
+        securityNotes: [
+          'Angular route guards protect upload and clip-management routes from unauthenticated navigation.'
+        ],
+        challenges: [],
+        links: {
+          github: 'https://github.com/abanoubkerols/video_game_clip_store_with_ANGULAR'
+        }
+      }
+    ];
+
+    const VERIFIED_REPOS = [
+      {
+        name: 'Authentication-AuthorizationSystemWithAngularAndNestJS',
+        label: 'Auth & RBAC System',
+        tech: ['Angular', 'NestJS', 'MongoDB', 'Redis'],
+        desc: 'Hybrid JWT + rotating opaque refresh token architecture with per-device sessions, reuse detection, RBAC, and Redis counters. Companion to the freeCodeCamp handbook.',
+        url: 'https://github.com/abanoubkerols/Authentication-AuthorizationSystemWithAngularAndNestJS'
+      },
+      {
+        name: 'CallCampaignSimulatorTask',
+        label: 'Call Campaign Simulator',
+        tech: ['TypeScript', 'Luxon', 'Node.js 18+'],
+        desc: 'Core scheduling engine with concurrency limits, retry logic, daily minute caps, IANA timezone & DST handling, pause/resume, and an injected IClock for deterministic testing.',
+        url: 'https://github.com/abanoubkerols/CallCampaignSimulatorTask'
+      },
+      {
+        name: 'A-full-SPA-using-Vanilla-JavaScript-no-frameworks',
+        label: 'Coffee Masters (Vanilla JS SPA)',
+        tech: ['Vanilla JS', 'Web Components', 'Shadow DOM'],
+        desc: 'Framework-free SPA implementing History API client-side routing, encapsulated Custom Elements, and reactive state management via JavaScript Proxies.',
+        url: 'https://github.com/abanoubkerols/A-full-SPA-using-Vanilla-JavaScript-no-frameworks'
+      },
+      {
+        name: 'UserDataHandlingAndHandlingDeliverySlots',
+        label: 'User Data & Delivery Slots',
+        tech: ['JavaScript', 'Public Source'],
+        desc: 'Public repository covering user data handling and delivery slot management. View source code directly on GitHub for implementation details.',
+        url: 'https://github.com/abanoubkerols/UserDataHandlingAndHandlingDeliverySlots'
+      },
+      {
+        name: 'SpringBootRestApisProjects',
+        label: 'Spring Boot REST APIs',
+        tech: ['Java', 'Spring Boot', 'REST API'],
+        desc: 'Collection of RESTful API projects built with Java and Spring Boot demonstrating backend engineering in the JVM ecosystem.',
+        url: 'https://github.com/abanoubkerols/SpringBootRestApisProjects'
+      },
+      {
+        name: 'Spring-Boot-Actuator-and-Angular--Build-an-Admin-Dashboard',
+        label: 'Spring Boot Actuator & Angular Admin',
+        tech: ['Java', 'Spring Boot', 'Angular', 'TypeScript'],
+        desc: 'Full-stack admin monitoring dashboard combining Spring Boot Actuator endpoints with an Angular frontend.',
+        url: 'https://github.com/abanoubkerols/Spring-Boot-Actuator-and-Angular--Build-an-Admin-Dashboard'
+      }
+    ];
+
+    const ARTICLES = [
+      {
+        title: 'JWT Authentication Explained: Theory, Security, and a Complete Node.js & Express Example',
+        platform: 'DEV Community',
+        date: 'Oct 11, 2026',
+        tags: ['JWT', 'Node.js', 'Security'],
+        desc: 'How JWT signatures work internally, why decode() is not verify(), expiration trade-offs, CSRF considerations, and the real difference between 401 and 403.',
+        url: 'https://dev.to/abanoubkerols/jwt-authentication-explained-theory-security-and-a-complete-nodejs-express-example-264'
+      },
+      {
+        title: 'Building a Production-Ready Authentication System with Next.js',
+        platform: 'DEV Community',
+        date: 'Sep 30, 2026',
+        tags: ['Next.js', 'Auth', 'Architecture'],
+        desc: 'Architectural decisions behind Next.js authentication: input validation, email normalization, secure cookie boundaries, and why JWT alone is not a security strategy.',
+        url: 'https://dev.to/abanoubkerols/building-a-production-ready-authentication-system-with-nextjs-209p'
+      },
+      {
+        title: 'Socket.IO: The Complete Guide to Building Real-Time Web Applications (2026 Edition)',
+        platform: 'DEV Community',
+        date: 'Mar 4, 2026',
+        tags: ['Socket.IO', 'Real-Time', 'WebSockets'],
+        desc: 'Practical guide to real-time bidirectional communication, rooms, event-driven patterns, and production considerations.',
+        url: 'https://dev.to/abanoubkerols/socketio-the-complete-guide-to-building-real-time-web-applications-2026-edition-c7h'
+      },
+      {
+        title: 'Mastering Node.js: A Comprehensive Guide with Advanced Examples',
+        platform: 'DEV Community',
+        date: 'Aug 11, 2025',
+        tags: ['Node.js', 'Backend', 'JavaScript'],
+        desc: 'Deep exploration of Node.js runtime behavior, backend engineering patterns, and advanced practical examples.',
+        url: 'https://dev.to/abanoubkerols/mastering-nodejs-an-in-depth-guide-with-advanced-examples-4pc9'
+      }
+    ];
+
+    const EXP_SOFTWARE = [
+      {
+        role: 'Angular Developer',
+        org: 'Wanas Apps',
+        period: 'Jan 2024 – Mar 2024',
+        bullets: [
+          'Developed frontend features using Angular.',
+          'Integrated REST APIs with client views.',
+          'Worked with RxJS for reactive data streams.'
+        ]
+      },
+      {
+        role: 'Python Mentor',
+        org: 'Eime Continuing Education Center',
+        period: 'Oct 2023 – Jan 2024',
+        bullets: [
+          'Mentored learners on Python fundamentals and structured problem-solving.',
+          'Strengthened communication by breaking down technical concepts clearly.'
+        ]
+      },
+      {
+        role: 'Frontend & Backend Development',
+        org: 'Route Center',
+        period: '2022',
+        bullets: [
+          'Built full-stack web applications using Angular and Node.js.',
+          'Practiced end-to-end integration across client interfaces, APIs, and databases.'
+        ]
+      }
+    ];
+
+    const EXP_FOUNDATIONS = [
+      {
+        role: 'Quality Mentor',
+        org: 'El Helal',
+        period: 'May 2022 – Aug 2022',
+        transfer: 'Coaching, process standards, and attention to consistency.'
+      },
+      {
+        role: 'QA Intern',
+        org: 'Astron',
+        period: 'Sep 2018 – Oct 2018',
+        transfer: 'Edge-case thinking, bug reproduction, and verification discipline.'
+      },
+      {
+        role: 'CCTV Freelancer',
+        org: 'Independent',
+        period: 'Jan 2018 – Jun 2019',
+        transfer: 'Client scoping, hardware/network setup, and independent troubleshooting.'
+      },
+      {
+        role: 'Tech Support',
+        org: 'Egyptian Swiss For Milling',
+        period: 'May 2013 – Jun 2017',
+        transfer: 'Root-cause diagnostics, system reliability mindset, and calm issue resolution.'
+      }
+    ];
+
+    const ARCH_DIAGRAMS = [
+      {
+        id: 'auth',
+        tab: 'Auth Flow',
+        title: 'Hybrid Authentication & Refresh Rotation Flow',
+        subtitle: 'Implemented in Authentication-AuthorizationSystemWithAngularAndNestJS',
+        badge: 'Angular 19 + NestJS 10',
+        svg: `
+          <svg viewBox="0 0 960 320" class="svg-diagram w-full min-w-[760px] h-auto" role="img" aria-label="Hybrid Authentication Flow Diagram">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+              <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A"/>
+              </marker>
+            </defs>
+            <!-- Angular Box -->
+            <rect x="16" y="24" width="248" height="272" rx="12" fill="rgba(16,185,129,0.06)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="140" y="50" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="600">ANGULAR CLIENT</text>
+
+            <rect x="32" y="68" width="216" height="66" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="140" y="91" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">In-Memory Access JWT</text>
+            <text x="140" y="108" text-anchor="middle" fill="#A1A1AA" font-size="9">Cleared on page reload</text>
+            <text x="140" y="122" text-anchor="middle" fill="#A1A1AA" font-size="9">Never stored in localStorage</text>
+
+            <rect x="32" y="148" width="216" height="66" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="140" y="171" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">HttpOnly Refresh Cookie</text>
+            <text x="140" y="188" text-anchor="middle" fill="#A1A1AA" font-size="9">Browser-managed · Path=/auth</text>
+            <text x="140" y="202" text-anchor="middle" fill="#A1A1AA" font-size="9">SameSite=Strict · Secure in prod</text>
+
+            <rect x="32" y="228" width="216" height="48" rx="8" fill="#18181D" stroke="#10B981" stroke-opacity="0.55"/>
+            <text x="140" y="249" text-anchor="middle" fill="#10B981" font-size="10" font-weight="600">Refresh Lock Interceptor</text>
+            <text x="140" y="264" text-anchor="middle" fill="#A1A1AA" font-size="9">shareReplay(1) single flight</text>
+
+            <!-- NestJS Box -->
+            <rect x="352" y="24" width="276" height="272" rx="12" fill="rgba(255,255,255,0.03)" stroke="#52525B" stroke-width="1.5"/>
+            <text x="490" y="48" text-anchor="middle" fill="#E4E4E7" font-size="11.5" font-weight="600">NESTJS API</text>
+            <text x="490" y="63" text-anchor="middle" fill="#A1A1AA" font-size="9">TRUE SECURITY BOUNDARY</text>
+
+            <rect x="370" y="76" width="240" height="46" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="490" y="96" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">ValidationPipe</text>
+            <text x="490" y="111" text-anchor="middle" fill="#A1A1AA" font-size="9">whitelist · forbidNonWhitelisted</text>
+
+            <rect x="370" y="136" width="114" height="58" rx="8" fill="#18181D" stroke="#10B981" stroke-opacity="0.6"/>
+            <text x="427" y="160" text-anchor="middle" fill="#10B981" font-size="10" font-weight="600">JwtAuthGuard</text>
+            <text x="427" y="177" text-anchor="middle" fill="#A1A1AA" font-size="9">401 if invalid</text>
+
+            <rect x="496" y="136" width="114" height="58" rx="8" fill="#18181D" stroke="#10B981" stroke-opacity="0.6"/>
+            <text x="553" y="160" text-anchor="middle" fill="#10B981" font-size="10" font-weight="600">RolesGuard</text>
+            <text x="553" y="177" text-anchor="middle" fill="#A1A1AA" font-size="9">403 if denied</text>
+
+            <rect x="370" y="208" width="240" height="68" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="490" y="230" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Auth &amp; Sessions Service</text>
+            <text x="490" y="247" text-anchor="middle" fill="#A1A1AA" font-size="9">bcrypt (cost 12) · SHA-256</text>
+            <text x="490" y="262" text-anchor="middle" fill="#A1A1AA" font-size="9">Token rotation &amp; reuse detection</text>
+
+            <!-- Data Layer -->
+            <rect x="716" y="42" width="228" height="114" rx="12" fill="rgba(16,185,129,0.05)" stroke="#10B981" stroke-opacity="0.7" stroke-width="1.5"/>
+            <text x="830" y="68" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="600">MONGODB</text>
+            <text x="830" y="92" text-anchor="middle" fill="#F4F4F5" font-size="9.5">Users (unique email index)</text>
+            <text x="830" y="112" text-anchor="middle" fill="#F4F4F5" font-size="9.5">Sessions (per-device sid)</text>
+            <text x="830" y="132" text-anchor="middle" fill="#A1A1AA" font-size="9.5">RefreshTokens (hashed chain)</text>
+
+            <rect x="716" y="176" width="228" height="102" rx="12" fill="rgba(255,255,255,0.03)" stroke="#52525B" stroke-width="1.5"/>
+            <text x="830" y="203" text-anchor="middle" fill="#E4E4E7" font-size="11.5" font-weight="600">REDIS</text>
+            <text x="830" y="226" text-anchor="middle" fill="#F4F4F5" font-size="9.5">auth:login:ip:&lt;ip&gt;</text>
+            <text x="830" y="245" text-anchor="middle" fill="#A1A1AA" font-size="9">Rate-limit counters</text>
+            <text x="830" y="260" text-anchor="middle" fill="#A1A1AA" font-size="9">Shared ephemeral state (TTL)</text>
+
+            <!-- Arrows -->
+            <line x1="264" y1="101" x2="350" y2="101" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr)"/>
+            <text x="307" y="92" text-anchor="middle" fill="#10B981" font-size="9">Bearer JWT</text>
+            <line x1="264" y1="181" x2="350" y2="181" stroke="#71717A" stroke-width="1.6" marker-end="url(#arr-muted)"/>
+            <text x="307" y="172" text-anchor="middle" fill="#A1A1AA" font-size="9">POST /refresh</text>
+            <line x1="628" y1="99" x2="714" y2="99" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr)"/>
+            <text x="671" y="90" text-anchor="middle" fill="#10B981" font-size="9">Durable State</text>
+            <line x1="628" y1="227" x2="714" y2="227" stroke="#71717A" stroke-width="1.6" marker-end="url(#arr-muted)"/>
+            <text x="671" y="218" text-anchor="middle" fill="#A1A1AA" font-size="9">INCR + EXPIRE</text>
+          </svg>
+        `,
+        notes: [
+          { title: 'Memory vs Cookie Split', body: 'Access JWTs live in Angular memory to reduce persistent XSS extraction. Opaque refresh tokens live in HttpOnly cookies scoped to /auth.' },
+          { title: 'Client Lock + Rotation', body: 'Concurrent 401 responses share one refresh Observable via shareReplay(1) so only one request consumes the single-use refresh token.' },
+          { title: 'Security Boundary', body: 'Angular route guards improve navigation UX only. NestJS JwtAuthGuard and RolesGuard enforce every real security check.' }
+        ]
+      },
+      {
+        id: 'tokens',
+        tab: 'Access vs Refresh',
+        title: 'Access Token vs Opaque Refresh Token',
+        subtitle: 'Deliberate division of responsibilities',
+        badge: 'Hybrid Token Model',
+        svg: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-[300px]">
+            <div class="p-5 rounded-xl border border-emerald-500/30 bg-[#141419]">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs font-semibold text-emerald-400">ACCESS TOKEN (JWT)</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">Short-Lived (e.g. 15m)</span>
+              </div>
+              <dl class="space-y-2.5 text-xs">
+                <div class="flex justify-between gap-2 border-b border-white/5 pb-2"><dt class="text-zinc-400">Format</dt><dd class="font-mono text-zinc-100">Signed JWT (HS256)</dd></div>
+                <div class="flex justify-between gap-2 border-b border-white/5 pb-2"><dt class="text-zinc-400">Claims</dt><dd class="font-mono text-zinc-100">{ sub, sid, type: 'access' }</dd></div>
+                <div class="flex justify-between gap-2 border-b border-white/5 pb-2"><dt class="text-zinc-400">Storage</dt><dd class="text-zinc-100">Angular memory only</dd></div>
+                <div class="flex justify-between gap-2 border-b border-white/5 pb-2"><dt class="text-zinc-400">Transport</dt><dd class="font-mono text-zinc-100">Authorization: Bearer</dd></div>
+                <div class="flex justify-between gap-2"><dt class="text-zinc-400">Purpose</dt><dd class="text-zinc-100 text-right">Authenticate API requests</dd></div>
+              </dl>
+            </div>
+            <div class="p-5 rounded-xl border border-zinc-700 bg-[#141419]">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs font-semibold text-zinc-200">REFRESH TOKEN (OPAQUE)</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-zinc-300">Long-Lived (e.g. 7d)</span>
+              </div>
+              <dl class="space-y-2.5 text-xs">
+                <div class="flex justify-between gap-2 border-b border-white/5 pb-2"><dt class="text-zinc-400">Format</dt><dd class="font-mono text-zinc-100">randomBytes(32).toString('hex')</dd></div>
+                <div class="flex justify-between gap-2 border-b border-white/5 pb-2"><dt class="text-zinc-400">DB Storage</dt><dd class="font-mono text-zinc-100">SHA-256 hash only</dd></div>
+                <div class="flex justify-between gap-2 border-b border-white/5 pb-2"><dt class="text-zinc-400">Browser</dt><dd class="text-zinc-100">HttpOnly, Secure*, SameSite=Strict</dd></div>
+                <div class="flex justify-between gap-2 border-b border-white/5 pb-2"><dt class="text-zinc-400">Lifecycle</dt><dd class="font-mono text-zinc-100">Single-use (R1 → R2 → R3)</dd></div>
+                <div class="flex justify-between gap-2"><dt class="text-zinc-400">Purpose</dt><dd class="text-zinc-100 text-right">Rotate &amp; continue session</dd></div>
+              </dl>
+            </div>
+          </div>
+        `,
+        notes: [
+          { title: 'Why Not a Refresh JWT?', body: 'When the server already tracks session state in MongoDB, a random opaque secret is simpler, carries zero decodable claims, and can be revoked immediately.' },
+          { title: 'Why SHA-256 Instead of bcrypt?', body: 'Passwords have low human entropy and require slow salted hashing (bcrypt). High-entropy random tokens use fast SHA-256 for server lookup.' },
+          { title: 'Minimal Access Payload', body: 'JWTs are signed, not encrypted. Roles are fetched server-side from MongoDB inside validate() so role changes apply on the next request.' }
+        ]
+      },
+      {
+        id: 'lifecycle',
+        tab: 'REST Lifecycle',
+        title: 'REST API Request Lifecycle',
+        subtitle: 'Layered validation, rate limiting, auth, and error handling',
+        badge: 'NestJS / Express',
+        svg: `
+          <svg viewBox="0 0 880 155" class="svg-diagram w-full min-w-[680px] h-auto" role="img" aria-label="REST API Request Lifecycle">
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+            </defs>
+            <g>
+              <rect x="12" y="34" width="102" height="72" rx="8" fill="#18181D" stroke="#52525B"/>
+              <text x="63" y="66" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">HTTP Request</text>
+              <text x="63" y="84" text-anchor="middle" fill="#A1A1AA" font-size="9">CORS / Origin</text>
+            </g>
+            <line x1="114" y1="70" x2="138" y2="70" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr2)"/>
+            <g>
+              <rect x="140" y="34" width="106" height="72" rx="8" fill="#18181D" stroke="#52525B"/>
+              <text x="193" y="66" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Rate Limit</text>
+              <text x="193" y="84" text-anchor="middle" fill="#10B981" font-size="9">Redis · 429</text>
+            </g>
+            <line x1="246" y1="70" x2="270" y2="70" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr2)"/>
+            <g>
+              <rect x="272" y="34" width="110" height="72" rx="8" fill="#18181D" stroke="#52525B"/>
+              <text x="327" y="66" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">ValidationPipe</text>
+              <text x="327" y="84" text-anchor="middle" fill="#A1A1AA" font-size="9">DTO · 400</text>
+            </g>
+            <line x1="382" y1="70" x2="406" y2="70" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr2)"/>
+            <g>
+              <rect x="408" y="34" width="110" height="72" rx="8" fill="#18181D" stroke="#10B981"/>
+              <text x="463" y="66" text-anchor="middle" fill="#10B981" font-size="10.5" font-weight="600">JwtAuthGuard</text>
+              <text x="463" y="84" text-anchor="middle" fill="#A1A1AA" font-size="9">Who? · 401</text>
+            </g>
+            <line x1="518" y1="70" x2="542" y2="70" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr2)"/>
+            <g>
+              <rect x="544" y="34" width="102" height="72" rx="8" fill="#18181D" stroke="#10B981"/>
+              <text x="595" y="66" text-anchor="middle" fill="#10B981" font-size="10.5" font-weight="600">RolesGuard</text>
+              <text x="595" y="84" text-anchor="middle" fill="#A1A1AA" font-size="9">Allowed? · 403</text>
+            </g>
+            <line x1="646" y1="70" x2="670" y2="70" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr2)"/>
+            <g>
+              <rect x="672" y="34" width="94" height="72" rx="8" fill="#18181D" stroke="#52525B"/>
+              <text x="719" y="66" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Controller</text>
+              <text x="719" y="84" text-anchor="middle" fill="#A1A1AA" font-size="9">&amp; Service</text>
+            </g>
+            <line x1="766" y1="70" x2="788" y2="70" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr2)"/>
+            <g>
+              <rect x="790" y="34" width="78" height="72" rx="8" fill="rgba(16,185,129,0.08)" stroke="#10B981"/>
+              <text x="829" y="66" text-anchor="middle" fill="#10B981" font-size="10.5" font-weight="600">MongoDB</text>
+              <text x="829" y="84" text-anchor="middle" fill="#A1A1AA" font-size="9">Constraints</text>
+            </g>
+          </svg>
+        `,
+        notes: [
+          { title: 'Mass Assignment Defense', body: 'forbidNonWhitelisted rejects unexpected properties (like a client sending role: "admin" during signup) before the controller runs.' },
+          { title: 'Strict 401 vs 403', body: '401 triggers refresh/re-login because identity is missing or expired. 403 means identity is valid, but permissions are insufficient.' },
+          { title: 'Database Last Line', body: 'Early email lookup improves UX, while MongoDB unique indexes prevent duplicate-account race conditions (error 11000 → HTTP 409).' }
+        ]
+      },
+      {
+        id: 'socketio',
+        tab: 'Socket.IO Rooms',
+        title: 'Real-Time Communication with Socket.IO',
+        subtitle: 'Room-scoped real-time messaging & event isolation pattern',
+        badge: 'Event-Driven WS',
+        svg: `
+          <svg viewBox="0 0 880 245" class="svg-diagram w-full min-w-[680px] h-auto" role="img" aria-label="Socket.IO Rooms Architecture Diagram">
+            <defs>
+              <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+            </defs>
+            <rect x="28" y="34" width="175" height="50" rx="8" fill="#18181D" stroke="#52525B"/>
+            <text x="115" y="57" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Client A (User 1)</text>
+            <text x="115" y="73" text-anchor="middle" fill="#10B981" font-size="9">room:101</text>
+
+            <rect x="28" y="100" width="175" height="50" rx="8" fill="#18181D" stroke="#52525B"/>
+            <text x="115" y="123" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Client B (User 2)</text>
+            <text x="115" y="139" text-anchor="middle" fill="#10B981" font-size="9">room:101</text>
+
+            <rect x="28" y="166" width="175" height="50" rx="8" fill="#18181D" stroke="#52525B"/>
+            <text x="115" y="189" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Client C (User 3)</text>
+            <text x="115" y="205" text-anchor="middle" fill="#A1A1AA" font-size="9">room:202</text>
+
+            <rect x="330" y="32" width="235" height="186" rx="12" fill="rgba(16,185,129,0.06)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="447" y="58" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="600">NODE.JS + SOCKET.IO</text>
+            <rect x="352" y="76" width="191" height="54" rx="8" fill="#18181D" stroke="#10B981" stroke-opacity="0.7"/>
+            <text x="447" y="100" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Room: room:101</text>
+            <text x="447" y="117" text-anchor="middle" fill="#A1A1AA" font-size="9">io.to('room:101').emit(...)</text>
+            <rect x="352" y="144" width="191" height="54" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="447" y="168" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Room: room:202</text>
+            <text x="447" y="185" text-anchor="middle" fill="#A1A1AA" font-size="9">Isolated broadcast channel</text>
+
+            <rect x="670" y="72" width="180" height="108" rx="12" fill="rgba(255,255,255,0.03)" stroke="#52525B" stroke-width="1.5"/>
+            <text x="760" y="104" text-anchor="middle" fill="#F4F4F5" font-size="11.5" font-weight="600">MONGODB</text>
+            <text x="760" y="128" text-anchor="middle" fill="#A1A1AA" font-size="10">Persistent records,</text>
+            <text x="760" y="144" text-anchor="middle" fill="#A1A1AA" font-size="10">membership &amp; history</text>
+
+            <line x1="203" y1="59" x2="350" y2="96" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr3)"/>
+            <line x1="350" y1="112" x2="205" y2="125" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr3)"/>
+            <line x1="203" y1="191" x2="350" y2="174" stroke="#71717A" stroke-width="1.5"/>
+            <line x1="565" y1="126" x2="668" y2="126" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr3)"/>
+            <text x="617" y="116" text-anchor="middle" fill="#10B981" font-size="9">Persist</text>
+          </svg>
+        `,
+        notes: [
+          { title: 'Targeted Broadcasts', body: 'Server-managed Socket.IO rooms keep real-time events scoped so room:202 never receives room:101 broadcasts.' },
+          { title: 'Dual Channel', body: 'REST APIs handle initial authenticated loads and durable CRUD, while Socket.IO pushes live updates without polling.' },
+          { title: 'Role Boundaries', body: 'Member and leader capabilities remain enforced on the server before events are accepted or persisted.' }
+        ]
+      },
+      {
+        id: 'redis',
+        tab: 'Redis Usage',
+        title: 'Where Redis Fits (And Where It Does Not)',
+        subtitle: 'Shared ephemeral state alongside MongoDB as primary storage',
+        badge: 'In-Memory Store',
+        svg: `
+          <svg viewBox="0 0 960 220" class="svg-diagram w-full min-w-[760px] h-auto" role="img" aria-label="Redis usage architecture">
+            <rect x="20" y="30" width="286" height="160" rx="12" fill="rgba(16,185,129,0.06)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="163" y="62" text-anchor="middle" fill="#10B981" font-size="11" font-weight="600">RATE LIMIT COUNTERS</text>
+            <text x="163" y="94" text-anchor="middle" fill="#F4F4F5" font-size="10">auth:login:ip:&lt;ip&gt;</text>
+            <text x="163" y="114" text-anchor="middle" fill="#F4F4F5" font-size="10">auth:login:email:&lt;hash&gt;</text>
+            <text x="163" y="144" text-anchor="middle" fill="#A1A1AA" font-size="9.5">Shared across API instances</text>
+            <text x="163" y="160" text-anchor="middle" fill="#A1A1AA" font-size="9.5">Fixed TTL window (e.g. 60s)</text>
+
+            <rect x="337" y="30" width="286" height="160" rx="12" fill="rgba(255,255,255,0.03)" stroke="#52525B" stroke-width="1.5"/>
+            <text x="480" y="62" text-anchor="middle" fill="#E4E4E7" font-size="11" font-weight="600">JWT BLACKLIST</text>
+            <text x="480" y="94" text-anchor="middle" fill="#F4F4F5" font-size="10">Food Delivery Backend</text>
+            <text x="480" y="122" text-anchor="middle" fill="#A1A1AA" font-size="9.5">Revoked JWT stored until exp</text>
+            <text x="480" y="146" text-anchor="middle" fill="#A1A1AA" font-size="9.5">Auto-expiry prevents memory</text>
+            <text x="480" y="162" text-anchor="middle" fill="#A1A1AA" font-size="9.5">from growing unbounded</text>
+
+            <rect x="654" y="30" width="286" height="160" rx="12" fill="rgba(255,255,255,0.03)" stroke="#52525B" stroke-width="1.5"/>
+            <text x="797" y="62" text-anchor="middle" fill="#E4E4E7" font-size="11" font-weight="600">NOT USED FOR</text>
+            <text x="797" y="96" text-anchor="middle" fill="#F4F4F5" font-size="10">Durable user accounts</text>
+            <text x="797" y="120" text-anchor="middle" fill="#F4F4F5" font-size="10">Long-lived session history</text>
+            <text x="797" y="152" text-anchor="middle" fill="#A1A1AA" font-size="9.5">MongoDB remains source of truth</text>
+          </svg>
+        `,
+        notes: [
+          { title: 'Purpose-Driven Redis', body: 'Redis is added where low-latency shared ephemeral state solves a real problem — never simply as a checkbox technology.' },
+          { title: 'NAT-Aware Rate Limiting', body: 'Combining IP + account dimensions prevents brute-force abuse without locking out an entire shared office IP.' },
+          { title: 'TTL Discipline', body: 'Every counter and blacklisted token key carries an explicit expiration window.' }
+        ]
+      },
+      {
+        id: 'db',
+        tab: 'DB Relationships',
+        title: 'User → Sessions → Refresh Token Chain',
+        subtitle: 'Data model enabling per-device logout and reuse detection',
+        badge: 'MongoDB Schema',
+        svg: `
+          <svg viewBox="0 0 880 220" class="svg-diagram w-full min-w-[680px] h-auto" role="img" aria-label="Database relationships diagram">
+            <defs>
+              <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+            </defs>
+            <rect x="24" y="45" width="210" height="130" rx="10" fill="#18181D" stroke="#52525B" stroke-width="1.4"/>
+            <text x="129" y="72" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="600">USER (1)</text>
+            <text x="40" y="98" fill="#F4F4F5" font-size="10">email (unique index)</text>
+            <text x="40" y="116" fill="#F4F4F5" font-size="10">passwordHash (bcrypt)</text>
+            <text x="40" y="134" fill="#F4F4F5" font-size="10">role (USER | MOD | ADMIN)</text>
+            <text x="40" y="152" fill="#A1A1AA" font-size="9.5">emailVerified: boolean</text>
+
+            <rect x="308" y="45" width="230" height="130" rx="10" fill="#18181D" stroke="#10B981" stroke-width="1.4"/>
+            <text x="423" y="72" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="600">SESSION (Many)</text>
+            <text x="324" y="98" fill="#F4F4F5" font-size="10">userId → User._id</text>
+            <text x="324" y="116" fill="#F4F4F5" font-size="10">sessionId (unique, sid)</text>
+            <text x="324" y="134" fill="#F4F4F5" font-size="10">revokedAt: Date | null</text>
+            <text x="324" y="152" fill="#A1A1AA" font-size="9.5">ip · userAgent · expiresAt</text>
+
+            <rect x="612" y="32" width="244" height="156" rx="10" fill="#18181D" stroke="#10B981" stroke-width="1.4"/>
+            <text x="734" y="59" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="600">REFRESH_TOKEN (Chain)</text>
+            <text x="628" y="84" fill="#F4F4F5" font-size="10">sessionId → Session</text>
+            <text x="628" y="102" fill="#F4F4F5" font-size="10">tokenHash (SHA-256 unique)</text>
+            <text x="628" y="120" fill="#F4F4F5" font-size="10">replacedBy → next tokenId</text>
+            <text x="628" y="138" fill="#A1A1AA" font-size="9.5">revokedAt: Date | null</text>
+            <text x="628" y="166" fill="#10B981" font-size="10" font-weight="600">R1 (dead) → R2 (dead) → R3 (active)</text>
+
+            <line x1="234" y1="110" x2="306" y2="110" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr4)"/>
+            <text x="270" y="100" text-anchor="middle" fill="#A1A1AA" font-size="9">1 : N</text>
+            <line x1="538" y1="110" x2="610" y2="110" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr4)"/>
+            <text x="574" y="100" text-anchor="middle" fill="#A1A1AA" font-size="9">1 : N</text>
+          </svg>
+        `,
+        notes: [
+          { title: 'Why Separate Sessions?', body: 'Separating User from Session lets one account sign in across laptop and phone independently — enabling single-device revocation.' },
+          { title: 'Why Keep Dead Tokens?', body: 'Retaining rotated tokens with replacedBy links lets the server recognize if an attacker replays R1 after R2 was already issued.' },
+          { title: 'Reuse Response', body: 'If R1 (revokedAt != null) arrives again, the server revokes the entire session and forces clean re-authentication.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let state = {
+      activeSkillCategory: 'all',
+      activeProjectFilter: 'all',
+      activeArchTab: 'auth',
+      selectedProjectId: null,
+    };
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // THEME
+    // =========================================================================
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('ak-theme'); } catch (e) {}
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('ak-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+    }
+
+    // =========================================================================
+    // RENDER: SKILLS
+    // =========================================================================
+    function renderSkillFilters() {
+      const container = document.getElementById('skill-filters');
+      const tabs = [{ id: 'all', label: 'All Categories' }, ...SKILL_CATEGORIES.map(c => ({ id: c.id, label: c.label }))];
+      container.innerHTML = tabs.map(t => {
+        const active = state.activeSkillCategory === t.id;
+        return `<button type="button" data-skill-filter="${t.id}" role="tab" aria-selected="${active}" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+          active
+            ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100'
+            : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:border-emerald-500/50 hover:text-zinc-900 dark:hover:text-zinc-100'
+        }">${t.label}</button>`;
+      }).join('');
+
+      container.querySelectorAll('[data-skill-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeSkillCategory = btn.dataset.skillFilter;
+          renderSkillFilters();
+          renderSkillsGrid();
+        });
+      });
+    }
+
+    function renderSkillsGrid() {
+      const grid = document.getElementById('skills-grid');
+      const list = state.activeSkillCategory === 'all'
+        ? SKILL_CATEGORIES
+        : SKILL_CATEGORIES.filter(c => c.id === state.activeSkillCategory);
+
+      grid.innerHTML = list.map(cat => `
+        <div class="p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark flex flex-col">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-semibold">${cat.title}</h3>
+          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">${cat.note}</p>
+          <div class="flex flex-wrap gap-1.5 mt-auto">
+            ${cat.items.map(item => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-md border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-white/[0.03] text-zinc-700 dark:text-zinc-300">${escapeHtml(item)}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // RENDER: PROJECTS & DETAILS MODAL
+    // =========================================================================
+    function statusBadgeClasses(type) {
+      if (type === 'verified') return 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25';
+      if (type === 'concept') return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/25';
+      return 'bg-zinc-200/70 dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-400 border-zinc-300/60 dark:border-white/10';
+    }
+
+    function renderProjectFilters() {
+      const filters = [
+        { id: 'all', label: 'All Projects' },
+        { id: 'fullstack', label: 'Full Stack' },
+        { id: 'backend', label: 'Backend' },
+        { id: 'realtime', label: 'Real-Time' },
+        ];
+      const container = document.getElementById('project-filters');
+      container.innerHTML = filters.map(f => {
+        const active = state.activeProjectFilter === f.id;
+        return `<button type="button" data-project-filter="${f.id}" role="tab" aria-selected="${active}" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+          active
+            ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100'
+            : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:border-emerald-500/50 hover:text-zinc-900 dark:hover:text-zinc-100'
+        }">${f.label}</button>`;
+      }).join('');
+
+      container.querySelectorAll('[data-project-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeProjectFilter = btn.dataset.projectFilter;
+          renderProjectFilters();
+          renderProjectsGrid();
+        });
+      });
+    }
+
+    function renderProjectsGrid() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = state.activeProjectFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === state.activeProjectFilter);
+
+      grid.innerHTML = filtered.map((p, idx) => {
+        const isHero = p.id === 'auth-system' && state.activeProjectFilter === 'all';
+        return `
+        <article class="${isHero ? 'md:col-span-2 border-emerald-500/30' : 'border-zinc-200 dark:border-white/[0.08]'} group rounded-2xl border bg-surface-light dark:bg-surface-dark p-6 sm:p-7 flex flex-col hover:border-emerald-500/50 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-xs text-zinc-400">${p.number}</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">${p.categoryLabel}</span>
+            </div>
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full border ${statusBadgeClasses(p.statusType)}">${p.status}</span>
+          </div>
+
+          <h3 class="text-lg sm:text-xl font-bold tracking-tight mb-2.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">${escapeHtml(p.title)}</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5 ${isHero ? 'max-w-3xl' : ''}">${escapeHtml(p.summary)}</p>
+
+          <div class="flex flex-wrap gap-1.5 mb-6">
+            ${p.stack.map(s => `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.05] text-zinc-700 dark:text-zinc-300">${escapeHtml(s)}</span>`).join('')}
+          </div>
+
+          <div class="mt-auto pt-4 border-t border-zinc-200/80 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+            <button type="button" data-open-project="${p.id}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors">
+              <span>Inspect Architecture</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+            </button>
+            <div class="flex items-center gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+              ${p.links.github ? `<a href="${p.links.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"><i data-lucide="github" class="w-3.5 h-3.5"></i><span>Repo</span></a>` : ''}
+              ${p.links.demo ? `<a href="${p.links.demo}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Live Demo</span></a>` : ''}
+              ${p.links.article ? `<a href="${p.links.article}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"><i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Handbook</span></a>` : ''}
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-project]').forEach(btn => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.openProject));
+      });
+      lucide.createIcons();
+    }
+
+    function openProjectModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      state.selectedProjectId = id;
+      const modal = document.getElementById('project-modal');
+      const panel = document.getElementById('project-modal-panel');
+
+      const archBlock = p.architectureSteps.length ? `
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">System Architecture Layers</h4>
+          <div class="grid grid-cols-1 md:grid-cols-${Math.min(p.architectureSteps.length, 3)} gap-3">
+            ${p.architectureSteps.map(step => `
+              <div class="p-4 rounded-xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-white/[0.02]">
+                <p class="font-mono text-[11px] font-semibold text-zinc-900 dark:text-zinc-100 mb-1.5">${escapeHtml(step.layer)}</p>
+                <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${escapeHtml(step.detail)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>` : '';
+
+      const apiBlock = p.apiEndpoints.length ? `
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">API Surface</h4>
+          <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-white/[0.08]">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-zinc-100 dark:bg-white/[0.04] font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                <tr><th class="px-3.5 py-2.5">Method</th><th class="px-3.5 py-2.5">Endpoint</th><th class="px-3.5 py-2.5">Access</th><th class="px-3.5 py-2.5">Responsibility</th></tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200 dark:divide-white/[0.06]">
+                ${p.apiEndpoints.map(ep => `
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-mono font-semibold ${ep.method === 'POST' ? 'text-emerald-600 dark:text-emerald-400' : 'text-sky-600 dark:text-sky-400'}">${ep.method}</td>
+                    <td class="px-3.5 py-2.5 font-mono text-zinc-900 dark:text-zinc-100">${ep.path}</td>
+                    <td class="px-3.5 py-2.5 text-zinc-600 dark:text-zinc-400 whitespace-nowrap">${ep.auth}</td>
+                    <td class="px-3.5 py-2.5 text-zinc-600 dark:text-zinc-400">${escapeHtml(ep.desc)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>` : '';
+
+      const securityBlock = p.securityNotes.length ? `
+        <div class="p-4 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.04]">
+          <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5 flex items-center gap-2">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            <span>Security &amp; Status Notes</span>
+          </h4>
+          <ul class="space-y-1.5 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed list-disc pl-4">
+            ${p.securityNotes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}
+          </ul>
+        </div>` : '';
+
+      const challengeBlock = p.challenges.length ? `
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">Engineering Challenges &amp; Decisions</h4>
+          <ul class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed list-disc pl-5">
+            ${p.challenges.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
+          </ul>
+        </div>` : '';
+
+      panel.innerHTML = `
+        <div class="px-6 py-5 border-b border-zinc-200 dark:border-white/[0.08] flex items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs text-zinc-400">PROJECT ${p.number}</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full border ${statusBadgeClasses(p.statusType)}">${p.status}</span>
+            </div>
+            <h3 id="modal-project-title" class="text-xl sm:text-2xl font-bold tracking-tight">${escapeHtml(p.title)}</h3>
+          </div>
+          <button id="close-project-modal" type="button" aria-label="Close project details" class="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors shrink-0">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-7 max-h-[72vh] overflow-y-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Problem Statement</h4>
+              <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">${escapeHtml(p.problem)}</p>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">My Contribution</h4>
+              <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">${escapeHtml(p.contribution)}</p>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">Key Features &amp; Scope</h4>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
+              ${p.features.map(f => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span>${escapeHtml(f)}</span></li>`).join('')}
+            </ul>
+          </div>
+
+          ${archBlock}
+          ${apiBlock}
+          ${securityBlock}
+          ${challengeBlock}
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">Technology Stack</h4>
+            <div class="flex flex-wrap gap-2">
+              ${p.stack.map(s => `<span class="font-mono text-xs px-2.5 py-1 rounded-md border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.03]">${escapeHtml(s)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 border-t border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-canvas-dark flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            ${p.links.github ? `<a href="${p.links.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-semibold hover:bg-emerald-600 dark:hover:bg-emerald-400 transition-colors"><i data-lucide="github" class="w-3.5 h-3.5"></i><span>View Source on GitHub</span></a>` : `<span class="text-xs text-zinc-500">Public repository link not yet verified.</span>`}
+            ${p.links.demo ? `<a href="${p.links.demo}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Live Demo</span></a>` : ''}
+            ${p.links.article ? `<a href="${p.links.article}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-300 dark:border-white/15 text-xs font-medium hover:border-emerald-500/60 transition-colors"><i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Read Handbook</span></a>` : ''}
+          </div>
+          <button id="modal-done-btn" type="button" class="px-4 py-2 rounded-lg border border-zinc-300 dark:border-white/15 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors">Close</button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      try { history.replaceState(null, '', `#/project/${id}`); } catch (e) {}
+
+      document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
+      document.getElementById('modal-done-btn').addEventListener('click', closeProjectModal);
+      lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      state.selectedProjectId = null;
+      if (location.hash.startsWith('#/project/')) {
+        try { history.replaceState(null, '', '#projects'); } catch (e) {}
+      }
+    }
+
+    // =========================================================================
+    // RENDER: ARCHITECTURE DIAGRAMS
+    // =========================================================================
+    function renderArchTabs() {
+      const container = document.getElementById('arch-tabs');
+      container.innerHTML = ARCH_DIAGRAMS.map(d => {
+        const active = state.activeArchTab === d.id;
+        return `<button type="button" data-arch-tab="${d.id}" role="tab" aria-selected="${active}" class="px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors ${
+          active
+            ? 'bg-emerald-600 text-white border-emerald-600'
+            : 'border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:border-emerald-500/50 hover:text-zinc-900 dark:hover:text-zinc-100'
+        }">${d.tab}</button>`;
+      }).join('');
+
+      container.querySelectorAll('[data-arch-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeArchTab = btn.dataset.archTab;
+          renderArchTabs();
+          renderArchView();
+        });
+      });
+    }
+
+    function renderArchView() {
+      const d = ARCH_DIAGRAMS.find(x => x.id === state.activeArchTab) || ARCH_DIAGRAMS[0];
+      document.getElementById('arch-title').textContent = d.title;
+      document.getElementById('arch-subtitle').textContent = d.subtitle;
+      document.getElementById('arch-badge').textContent = d.badge;
+      document.getElementById('arch-diagram-container').innerHTML = d.svg;
+      document.getElementById('arch-notes').innerHTML = d.notes.map(n => `
+        <div>
+          <h4 class="text-xs font-semibold text-zinc-900 dark:text-zinc-100 mb-1">${escapeHtml(n.title)}</h4>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${escapeHtml(n.body)}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDER: EXPERIENCE, ARTICLES, REPOS
+    // =========================================================================
+    function renderExperience() {
+      document.getElementById('exp-software').innerHTML = EXP_SOFTWARE.map(item => `
+        <div class="relative">
+          <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-canvas-light dark:ring-canvas-dark"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+            <h4 class="text-base font-semibold">${escapeHtml(item.role)}</h4>
+            <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">${escapeHtml(item.period)}</span>
+          </div>
+          <p class="text-sm text-emerald-600 dark:text-emerald-400 font-medium mb-2.5">${escapeHtml(item.org)}</p>
+          <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400 list-disc pl-4">
+            ${item.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      document.getElementById('exp-foundations').innerHTML = EXP_FOUNDATIONS.map(item => `
+        <div class="p-4 rounded-xl border border-zinc-200 dark:border-white/[0.07] bg-surface-light dark:bg-surface-dark">
+          <div class="flex items-baseline justify-between gap-2 mb-1">
+            <h4 class="text-sm font-semibold">${escapeHtml(item.role)}</h4>
+            <span class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 shrink-0">${escapeHtml(item.period)}</span>
+          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 font-medium mb-1.5">${escapeHtml(item.org)}</p>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${escapeHtml(item.transfer)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderArticles() {
+      document.getElementById('articles-grid').innerHTML = ARTICLES.map(a => `
+        <a href="${a.url}" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark hover:border-emerald-500/50 transition-colors flex flex-col">
+          <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 font-mono mb-3">
+            <span>${escapeHtml(a.platform)}</span>
+            <span>${escapeHtml(a.date)}</span>
+          </div>
+          <h3 class="text-base font-semibold tracking-tight mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">${escapeHtml(a.title)}</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">${escapeHtml(a.desc)}</p>
+          <div class="mt-auto flex items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${a.tags.map(t => `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.05] text-zinc-600 dark:text-zinc-400">${t}</span>`).join('')}
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 shrink-0 transition-colors"></i>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function renderRepos() {
+      document.getElementById('repos-grid').innerHTML = VERIFIED_REPOS.map(r => `
+        <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-surface-light dark:bg-surface-dark hover:border-emerald-500/50 transition-colors flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <i data-lucide="folder-git-2" class="w-4 h-4 text-emerald-500"></i>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-500 transition-colors"></i>
+          </div>
+          <h3 class="text-sm font-semibold mb-1 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">${escapeHtml(r.label)}</h3>
+          <p class="font-mono text-[10px] text-zinc-500 dark:text-zinc-400 break-all mb-3">${escapeHtml(r.name)}</p>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">${escapeHtml(r.desc)}</p>
+          <div class="flex flex-wrap gap-1.5 mt-auto">
+            ${r.tech.map(t => `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.05] text-zinc-600 dark:text-zinc-300">${escapeHtml(t)}</span>`).join('')}
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // =========================================================================
+    // CV PREVIEW, DOWNLOAD & PRINT
+    // =========================================================================
+    function buildCvHtmlDocument() {
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Abanoub Kerols - CV</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; color: #111827; max-width: 820px; margin: 32px auto; padding: 0 24px; line-height: 1.5; font-size: 13.5px; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #d1d5db; padding-bottom: 4px; margin: 22px 0 10px; color: #065f46; }
+  .subtitle { color: #374151; font-weight: 600; margin-bottom: 6px; }
+  .contact { font-size: 12px; color: #4b5563; }
+  .item { margin-bottom: 12px; }
+  .item-head { display: flex; justify-content: space-between; font-weight: 700; }
+  .org { color: #374151; font-style: italic; font-size: 12.5px; }
+  ul { margin: 4px 0 0 18px; padding: 0; }
+  a { color: #065f46; text-decoration: none; }
+</style>
+</head>
+<body>
+  <h1>Abanoub Kerols</h1>
+  <div class="subtitle">Full Stack Software Engineer | Node.js | Java | Angular | React.js | Next.js</div>
+  <div class="contact">
+    Egypt &middot; <a href="mailto:Abanoubkerols@gmail.com">Abanoubkerols@gmail.com</a> &middot;
+    <a href="https://github.com/abanoubkerols">github.com/abanoubkerols</a> &middot;
+    <a href="https://www.linkedin.com/in/abanoub-kerols/">linkedin.com/in/abanoub-kerols</a> &middot;
+    <a href="https://www.freecodecamp.org/news/author/Abanoubkerols/">freeCodeCamp</a>
+  </div>
+  <h2>Summary</h2>
+  <p>Full Stack Software Engineer focused on designing and building scalable web applications, backend services, secure authentication systems, and modern frontend experiences using JavaScript, TypeScript, Node.js, Java, Spring Boot, Angular, and React.</p>
+  <h2>Technical Skills</h2>
+  <ul>
+    <li><strong>Languages:</strong> JavaScript, TypeScript, Java, Python, C++, SQL</li>
+    <li><strong>Frontend:</strong> Angular, React.js, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap, RxJS, NgRx</li>
+    <li><strong>Backend:</strong> Node.js, Express.js, NestJS, Spring, Spring Boot, REST APIs, GraphQL, Socket.IO</li>
+    <li><strong>Databases &amp; Storage:</strong> MongoDB, PostgreSQL, MySQL, Redis, Supabase, Neon</li>
+    <li><strong>Architecture &amp; Security:</strong> OOP, SOLID, Data Structures &amp; Algorithms, MVC, System Design, Authentication &amp; Authorization, JWT, RBAC, OAuth2, API Design, Database Design</li>
+    <li><strong>DevOps &amp; Tools:</strong> Git, GitHub, Docker, Docker Compose, Nginx, PM2, Postman, GitHub Actions, Vercel, Netlify</li>
+  </ul>
+  <h2>Selected Projects</h2>
+  <div class="item">
+    <div class="item-head"><span>Production-Ready Authentication &amp; Authorization System</span><span>Angular 19 · NestJS 10 · MongoDB · Redis</span></div>
+    <p style="margin:2px 0;">Hybrid authentication reference architecture with in-memory access JWTs, opaque rotating SHA-256 hashed refresh tokens in HttpOnly cookies, reuse detection, per-device sessions, RBAC, bcrypt hashing, Redis rate limiting, and global DTO validation. Published companion handbook on freeCodeCamp.</p>
+  </div>
+  <div class="item">
+    <div class="item-head"><span>Trello-like Real-Time Application</span><span>Angular · TypeScript · Node.js · Socket.IO</span></div>
+    <p style="margin:2px 0;">Event-driven collaborative task board synchronizing user actions across connected clients in real time via Socket.IO.</p>
+  </div>
+  <div class="item">
+    <div class="item-head"><span>MEAN Stack Application</span><span>Angular · Node.js · Express · MongoDB · JWT · bcrypt</span></div>
+    <p style="margin:2px 0;">Full-stack food ordering web application featuring Angular routing, guards, reactive forms, interceptors, and JWT/bcrypt authentication.</p>
+  </div>
+  <div class="item">
+    <div class="item-head"><span>Food Delivery Backend</span><span>Node.js · Express · MongoDB · Redis · Stripe</span></div>
+    <p style="margin:2px 0;">REST API with JWT authentication, Redis JWT blacklist for revocation, Stripe payment integration, and MongoDB geospatial queries.</p>
+  </div>
+  <div class="item">
+    <div class="item-head"><span>Call Campaign Simulator (Open Source)</span><span>TypeScript · Luxon · Node.js</span></div>
+    <p style="margin:2px 0;">Scheduling engine with concurrency limits, retry logic, daily minute caps, IANA timezone &amp; DST transitions, and injected IClock for deterministic testing.</p>
+  </div>
+  <h2>Experience</h2>
+  ${EXP_SOFTWARE.map(e => `<div class="item"><div class="item-head"><span>${e.role}</span><span>${e.period}</span></div><div class="org">${e.org}</div><ul>${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('')}
+  ${EXP_FOUNDATIONS.map(e => `<div class="item"><div class="item-head"><span>${e.role} — ${e.org}</span><span>${e.period}</span></div></div>`).join('')}
+  <h2>Education</h2>
+  <div class="item">
+    <div class="item-head"><span>Higher Technical Institute / Worker University</span><span>Graduated 2019</span></div>
+    <div class="org">Technology / Information Systems (2-year higher technical qualification)</div>
+  </div>
+  <div class="item">
+    <div class="item-head"><span>Technical Secondary Education</span><span>Earlier Background</span></div>
+    <div class="org">Automotive Mechanics &amp; Electricity</div>
+  </div>
+  <h2>Selected Technical Writing</h2>
+  <ul>
+    <li>Socket.IO From Fundamentals to Production: Build Scalable Real-Time Systems with Node.js — freeCodeCamp (Dec 2026)</li>
+    <li>How to Build a Production-Ready Authentication &amp; Authorization System with Angular and NestJS — freeCodeCamp (Nov 2026)</li>
+    <li>JWT Authentication Explained: Theory, Security, and a Complete Node.js &amp; Express Example — DEV Community (Oct 2026)</li>
+    <li>Building a Production-Ready Authentication System with Next.js — DEV Community (Sep 2026)</li>
+    <li>Socket.IO: The Complete Guide to Building Real-Time Web Applications — DEV Community (Mar 2026)</li>
+  </ul>
+</body>
+</html>`;
+    }
+
+    function openCvModal() {
+      const modal = document.getElementById('cv-modal');
+      const body = document.getElementById('cv-preview-body');
+      body.innerHTML = `
+        <div class="border-b border-zinc-200 dark:border-white/10 pb-4">
+          <h3 class="text-xl font-bold">Abanoub Kerols</h3>
+          <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400 mt-1">${PROFILE.title}</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-mono">Egypt · Abanoubkerols@gmail.com · github.com/abanoubkerols</p>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Experience</h4>
+          <div class="space-y-3 text-xs">
+            ${EXP_SOFTWARE.map(e => `<div><div class="flex justify-between font-semibold"><span>${e.role} — ${e.org}</span><span class="font-mono text-zinc-500">${e.period}</span></div><ul class="list-disc pl-4 mt-1 text-zinc-600 dark:text-zinc-400">${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('')}
+            ${EXP_FOUNDATIONS.map(e => `<div class="flex justify-between text-zinc-600 dark:text-zinc-400"><span><strong class="text-zinc-800 dark:text-zinc-200">${e.role}</strong> — ${e.org}</span><span class="font-mono text-zinc-500">${e.period}</span></div>`).join('')}
+          </div>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Education</h4>
+          <p class="text-xs"><strong>Higher Technical Institute / Worker University</strong> — Technology / Information Systems (Graduated 2019)</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Earlier technical education background in automotive mechanics and electricity.</p>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Key Technical Stack</h4>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">TypeScript, JavaScript, Java, Python, C++, SQL · Angular, React.js, Next.js, RxJS, NgRx, Tailwind CSS · Node.js, NestJS, Express.js, Spring Boot, Socket.IO · MongoDB, Redis, PostgreSQL, MySQL · Docker, Nginx, PM2, GitHub Actions.</p>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeCvModal() {
+      document.getElementById('cv-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function downloadCvHtml() {
+      const html = buildCvHtmlDocument();
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Abanoub-Kerols-CV.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('CV downloaded (Abanoub-Kerols-CV.html)');
+    }
+
+    function printCv() {
+      const sheet = document.getElementById('print-cv-sheet');
+      const fullHtml = buildCvHtmlDocument();
+      const bodyMatch = fullHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+      if (sheet && bodyMatch) {
+        sheet.innerHTML = bodyMatch[1];
+      }
+      try {
+        window.print();
+        showToast('If print dialog is blocked, click Download CV (.html) and press Ctrl+P → Save as PDF.');
+      } catch (e) {
+        downloadCvHtml();
+        showToast('Downloaded CV — open it in your browser and press Ctrl+P → Save as PDF.');
+      }
+    }
+
+    // =========================================================================
+    // INIT & EVENT WIRING
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      renderSkillFilters();
+      renderSkillsGrid();
+      renderProjectFilters();
+      renderProjectsGrid();
+      renderArchTabs();
+      renderArchView();
+      renderExperience();
+      renderArticles();
+      renderRepos();
+      lucide.createIcons();
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        const hidden = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!hidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // CV buttons
+      ['nav-cv-btn', 'hero-cv-btn', 'mobile-cv-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          openCvModal();
+        });
+      });
+      document.getElementById('close-cv-modal').addEventListener('click', closeCvModal);
+      document.getElementById('download-cv-html').addEventListener('click', downloadCvHtml);
+      document.getElementById('print-cv-btn').addEventListener('click', printCv);
+
+      // Modal backdrop clicks (anywhere outside modal panel) & Escape
+      document.getElementById('project-modal').addEventListener('click', (e) => {
+        const panel = document.getElementById('project-modal-panel');
+        if (panel && !panel.contains(e.target)) closeProjectModal();
+      });
+      document.getElementById('cv-modal').addEventListener('click', (e) => {
+        const panel = document.querySelector('#cv-modal .max-w-3xl');
+        if (panel && !panel.contains(e.target)) closeCvModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('project-modal').classList.contains('hidden')) closeProjectModal();
+          if (!document.getElementById('cv-modal').classList.contains('hidden')) closeCvModal();
+        }
+      });
+
+      // Copy email
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        copyText(PROFILE.email, 'Email copied: ' + PROFILE.email);
+      });
+
+      // Contact form
+      const form = document.getElementById('contact-form');
+      const errBox = document.getElementById('contact-error');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const subject = document.getElementById('contact-subject').value.trim() || `Portfolio Inquiry from ${name}`;
+        const message = document.getElementById('contact-message').value.trim();
+        if (!name || !email || !message) {
+          errBox.textContent = 'Please complete your name, email, and message.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        errBox.classList.add('hidden');
+        const body = `Hi Abanoub,\n\n${message}\n\nBest regards,\n${name} (${email})`;
+        const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        document.getElementById('gmail-compose-link').href = gmailUrl;
+        document.getElementById('mailto-compose-link').href = mailtoUrl;
+        const readyBox = document.getElementById('contact-ready');
+        readyBox.classList.remove('hidden');
+        document.getElementById('ready-copy-btn').onclick = () => {
+          copyText(`To: ${PROFILE.email}\nSubject: ${subject}\n\n${body}`, 'Full email copied');
+        };
+        lucide.createIcons();
+        showToast('Email ready — pick Gmail, Mail App, or Copy');
+      });
+
+      document.getElementById('copy-draft-btn').addEventListener('click', () => {
+        const name = document.getElementById('contact-name').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+        if (!message) {
+          showToast('Write a message first to copy it.');
+          return;
+        }
+        copyText(`To: ${PROFILE.email}\nFrom: ${name || 'Sender'}\n\n${message}`, 'Message draft copied');
+      });
+
+      // Reveal on scroll
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      }
+
+      // Deep-link hash support (#/project/<id>)
+      if (location.hash.startsWith('#/project/')) {
+        const pid = location.hash.replace('#/project/', '').trim();
+        if (PROJECTS.some(p => p.id === pid)) openProjectModal(pid);
+      }
+    });
+  </script>
+</body>
+</html>
