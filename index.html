@@ -433,6 +433,9 @@
               Today, I focus on full-stack web development with a strong emphasis on <strong class="font-semibold text-zinc-900 dark:text-zinc-100">backend engineering, authentication security, API design, and software architecture</strong>. Rather than stopping at making a UI render, I care about the entire request lifecycle: how tokens are issued and rotated, where trust boundaries sit, how MongoDB transactions or unique indexes prevent race conditions, how Redis handles shared temporary state, and how real-time events synchronize across Socket.IO rooms.
             </p>
             <p>
+              I'm a disciplined self-directed learner who refuses to treat frameworks or libraries as black boxes. Whenever I pick up a new tool, protocol, or runtime, I want to look under the hood — reading specifications, rebuilding fundamentals from scratch (like writing a framework-free SPA with History API routing and Proxy-based state), and tracing what actually happens in memory, over the wire, and inside the database.
+            </p>
+            <p>
               I write technical deep-dives on <a href="https://www.freecodecamp.org/news/author/Abanoubkerols/" target="_blank" rel="noopener noreferrer" class="underline decoration-emerald-500/50 underline-offset-4 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">freeCodeCamp</a> and <a href="https://dev.to/abanoubkerols" target="_blank" rel="noopener noreferrer" class="underline decoration-emerald-500/50 underline-offset-4 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">DEV Community</a> to break down complex architectural topics — authentication flows, JWT mechanics, WebSockets, and Node.js internals — because explaining a system cleanly is one of the sharpest ways to verify that I genuinely understand it.
             </p>
 
@@ -1690,6 +1693,180 @@
           { title: 'Why Keep Dead Tokens?', body: 'Retaining rotated tokens with replacedBy links lets the server recognize if an attacker replays R1 after R2 was already issued.' },
           { title: 'Reuse Response', body: 'If R1 (revokedAt != null) arrives again, the server revokes the entire session and forces clean re-authentication.' }
         ]
+      },
+      {
+        id: 'nodejs',
+        tab: 'JS & Node.js',
+        title: 'How JavaScript & Node.js Work Under the Hood',
+        subtitle: 'V8 Call Stack, Microtask Queue, libuv Thread Pool, and the Event Loop',
+        badge: 'Runtime Internals',
+        svg: `
+          <svg viewBox="0 0 960 320" class="svg-diagram w-full min-w-[760px] h-auto" role="img" aria-label="JavaScript and Node.js Runtime Internals Diagram">
+            <defs>
+              <marker id="arr-node" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+              <marker id="arr-node-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A"/>
+              </marker>
+            </defs>
+
+            <!-- V8 Engine -->
+            <rect x="20" y="24" width="236" height="272" rx="12" fill="rgba(16,185,129,0.06)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="138" y="50" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="600">V8 JS ENGINE</text>
+            <text x="138" y="66" text-anchor="middle" fill="#A1A1AA" font-size="9">SINGLE MAIN THREAD</text>
+
+            <rect x="38" y="82" width="200" height="104" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="138" y="106" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Call Stack (LIFO)</text>
+            <text x="138" y="128" text-anchor="middle" fill="#A1A1AA" font-size="9">Executes sync JS frames</text>
+            <text x="138" y="146" text-anchor="middle" fill="#A1A1AA" font-size="9">one at a time until empty</text>
+            <text x="138" y="168" text-anchor="middle" fill="#10B981" font-size="9">main() → fn() → return</text>
+
+            <rect x="38" y="200" width="200" height="76" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="138" y="226" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Memory Heap</text>
+            <text x="138" y="246" text-anchor="middle" fill="#A1A1AA" font-size="9">Objects, closures &amp; scopes</text>
+            <text x="138" y="262" text-anchor="middle" fill="#A1A1AA" font-size="9">Managed by Garbage Collector</text>
+
+            <!-- Queues -->
+            <rect x="332" y="24" width="276" height="272" rx="12" fill="rgba(255,255,255,0.03)" stroke="#52525B" stroke-width="1.5"/>
+            <text x="470" y="50" text-anchor="middle" fill="#E4E4E7" font-size="11.5" font-weight="600">EVENT LOOP &amp; QUEUES</text>
+            <text x="470" y="66" text-anchor="middle" fill="#A1A1AA" font-size="9">ORCHESTRATES ASYNC CALLBACKS</text>
+
+            <rect x="350" y="82" width="240" height="68" rx="8" fill="#18181D" stroke="#10B981" stroke-opacity="0.75"/>
+            <text x="470" y="104" text-anchor="middle" fill="#10B981" font-size="10.5" font-weight="600">1. Microtask Queue</text>
+            <text x="470" y="122" text-anchor="middle" fill="#F4F4F5" font-size="9">process.nextTick() → Promises</text>
+            <text x="470" y="138" text-anchor="middle" fill="#A1A1AA" font-size="8.8">Drains completely before next phase</text>
+
+            <rect x="350" y="164" width="240" height="112" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="470" y="186" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">2. Event Loop Phases</text>
+            <text x="470" y="208" text-anchor="middle" fill="#10B981" font-size="9">Timers (setTimeout / setInterval)</text>
+            <text x="470" y="226" text-anchor="middle" fill="#A1A1AA" font-size="9">Pending Callbacks → Poll (I/O)</text>
+            <text x="470" y="244" text-anchor="middle" fill="#A1A1AA" font-size="9">Check (setImmediate) → Close</text>
+            <text x="470" y="264" text-anchor="middle" fill="#A1A1AA" font-size="8.5">Microtasks run between phases</text>
+
+            <!-- libuv & OS -->
+            <rect x="684" y="24" width="256" height="272" rx="12" fill="rgba(255,255,255,0.03)" stroke="#52525B" stroke-width="1.5"/>
+            <text x="812" y="50" text-anchor="middle" fill="#E4E4E7" font-size="11.5" font-weight="600">LIBUV &amp; OS KERNEL</text>
+            <text x="812" y="66" text-anchor="middle" fill="#A1A1AA" font-size="9">OFFLOADS NON-BLOCKING WORK</text>
+
+            <rect x="702" y="82" width="220" height="88" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="812" y="106" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">OS Async I/O</text>
+            <text x="812" y="126" text-anchor="middle" fill="#A1A1AA" font-size="9">Network sockets, HTTP, TCP</text>
+            <text x="812" y="144" text-anchor="middle" fill="#A1A1AA" font-size="9">epoll / kqueue / IOCP</text>
+            <text x="812" y="160" text-anchor="middle" fill="#10B981" font-size="8.5">Zero thread pool cost</text>
+
+            <rect x="702" y="186" width="220" height="90" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="812" y="210" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">libuv Thread Pool</text>
+            <text x="812" y="230" text-anchor="middle" fill="#A1A1AA" font-size="9">fs, crypto (bcrypt), zlib, DNS</text>
+            <text x="812" y="248" text-anchor="middle" fill="#A1A1AA" font-size="9">Default: 4 worker threads</text>
+            <text x="812" y="264" text-anchor="middle" fill="#A1A1AA" font-size="8.5">UV_THREADPOOL_SIZE</text>
+
+            <!-- Flow Arrows -->
+            <line x1="256" y1="118" x2="330" y2="118" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-node)"/>
+            <text x="293" y="109" text-anchor="middle" fill="#10B981" font-size="8.5">Delegate</text>
+
+            <line x1="332" y1="212" x2="258" y2="152" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-node)"/>
+            <text x="292" y="198" text-anchor="middle" fill="#10B981" font-size="8.5">Push CB</text>
+
+            <line x1="608" y1="126" x2="682" y2="126" stroke="#71717A" stroke-width="1.6" marker-end="url(#arr-node-muted)"/>
+            <text x="645" y="117" text-anchor="middle" fill="#A1A1AA" font-size="8.5">Async I/O</text>
+
+            <line x1="684" y1="230" x2="610" y2="230" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-node)"/>
+            <text x="647" y="221" text-anchor="middle" fill="#10B981" font-size="8.5">On Done</text>
+          </svg>
+        `,
+        notes: [
+          { title: 'Single-Threaded ≠ Single-Tasked', body: 'JavaScript executes on one main Call Stack, but Node.js stays concurrent for I/O by delegating network sockets to OS primitives and heavy work (fs, crypto/bcrypt) to libuv.' },
+          { title: 'Microtasks Always Go First', body: 'Once the Call Stack empties, process.nextTick() and resolved Promise callbacks drain completely before the Event Loop advances to the next timer or I/O phase.' },
+          { title: 'Never Block the Event Loop', body: 'Synchronous loops, massive JSON parsing, or unthrottled CPU work freeze every connected user on that Node.js process — offload to worker threads or separate services.' }
+        ]
+      },
+      {
+        id: 'ioc',
+        tab: 'IoC & DI',
+        title: 'Inversion of Control (IoC) & Dependency Injection Across Frameworks',
+        subtitle: 'Same architectural principle implemented in Angular, NestJS, and Spring Boot',
+        badge: 'Angular · NestJS · Spring',
+        svg: `
+          <div class="space-y-5 min-w-[300px]">
+            <!-- Core Principle Strip -->
+            <div class="p-4 sm:p-5 rounded-xl border border-emerald-500/30 bg-[#141419]">
+              <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+                <div class="flex-1 p-3 rounded-lg border border-white/10 bg-[#18181D] w-full">
+                  <div class="font-mono text-[10px] text-zinc-400 uppercase mb-1">Without IoC (Tight Coupling)</div>
+                  <div class="font-mono text-xs text-zinc-200">class AuthService { repo = <span class="text-red-400">new UserRepo()</span> }</div>
+                </div>
+                <div class="font-mono text-emerald-400 text-sm font-bold shrink-0">→</div>
+                <div class="flex-1 p-3 rounded-lg border border-emerald-500/40 bg-emerald-500/[0.06] w-full">
+                  <div class="font-mono text-[10px] text-emerald-400 uppercase mb-1">With IoC Container (Constructor DI)</div>
+                  <div class="font-mono text-xs text-zinc-100">constructor(<span class="text-emerald-400">private readonly repo: UserRepo</span>)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3-Framework Comparison -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-5 rounded-xl border border-zinc-700/80 bg-[#141419] flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs font-semibold text-zinc-100">ANGULAR</span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-zinc-300">Frontend</span>
+                </div>
+                <div class="font-mono text-[10.5px] text-emerald-400 bg-black/40 border border-white/5 rounded-lg p-3 mb-3 leading-relaxed">
+                  @Injectable({ providedIn: 'root' })<br/>
+                  export class AuthService {<br/>
+                  &nbsp;&nbsp;private http = inject(HttpClient);<br/>
+                  }
+                </div>
+                <ul class="space-y-1.5 text-[11.5px] text-zinc-400 mt-auto">
+                  <li><strong class="text-zinc-200">Container:</strong> Hierarchical Injectors</li>
+                  <li><strong class="text-zinc-200">Scope:</strong> Root, Component, or Route</li>
+                  <li><strong class="text-zinc-200">Usage:</strong> Services, Guards, Interceptors</li>
+                </ul>
+              </div>
+
+              <div class="p-5 rounded-xl border border-emerald-500/40 bg-[#141419] flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs font-semibold text-emerald-400">NESTJS</span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">Node.js API</span>
+                </div>
+                <div class="font-mono text-[10.5px] text-emerald-400 bg-black/40 border border-white/5 rounded-lg p-3 mb-3 leading-relaxed">
+                  @Injectable()<br/>
+                  export class AuthService {<br/>
+                  &nbsp;&nbsp;constructor(private users: UsersService) {}<br/>
+                  }
+                </div>
+                <ul class="space-y-1.5 text-[11.5px] text-zinc-400 mt-auto">
+                  <li><strong class="text-zinc-200">Container:</strong> Module IoC Container</li>
+                  <li><strong class="text-zinc-200">Scope:</strong> Singleton (default), Request, Transient</li>
+                  <li><strong class="text-zinc-200">Usage:</strong> Controllers, Services, Guards, Gateways</li>
+                </ul>
+              </div>
+
+              <div class="p-5 rounded-xl border border-zinc-700/80 bg-[#141419] flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs font-semibold text-zinc-100">SPRING BOOT</span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-zinc-300">Java API</span>
+                </div>
+                <div class="font-mono text-[10.5px] text-emerald-400 bg-black/40 border border-white/5 rounded-lg p-3 mb-3 leading-relaxed">
+                  @Service<br/>
+                  public class AuthService {<br/>
+                  &nbsp;&nbsp;private final UserRepo repo;<br/>
+                  }
+                </div>
+                <ul class="space-y-1.5 text-[11.5px] text-zinc-400 mt-auto">
+                  <li><strong class="text-zinc-200">Container:</strong> ApplicationContext (Beans)</li>
+                  <li><strong class="text-zinc-200">Scope:</strong> Singleton (default), Prototype, Request</li>
+                  <li><strong class="text-zinc-200">Usage:</strong> Controllers, Services, Repositories</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        notes: [
+          { title: 'One Principle, Three Ecosystems', body: 'Angular, NestJS, and Spring Boot all invert control: instead of classes creating their own dependencies with new, a container builds the dependency graph and injects what each class needs.' },
+          { title: 'Why Constructor Injection Wins', body: 'Dependencies become explicit, fields can be readonly/final, missing providers fail fast at startup, and unit tests can pass mock implementations directly without fighting global state.' },
+          { title: 'Scope Awareness Prevents Bugs', body: 'Because singletons are shared across requests (NestJS/Spring) or across the app (Angular root), never store mutable per-user state on a singleton service instance.' }
+        ]
       }
     ];
 
@@ -2176,7 +2353,7 @@
     <a href="https://www.freecodecamp.org/news/author/Abanoubkerols/">freeCodeCamp</a>
   </div>
   <h2>Summary</h2>
-  <p>Full Stack Software Engineer focused on designing and building scalable web applications, backend services, secure authentication systems, and modern frontend experiences using JavaScript, TypeScript, Node.js, Java, Spring Boot, Angular, and React.</p>
+  <p>Self-directed Full Stack Software Engineer driven to understand how systems work under the hood — designing and building scalable web applications, backend services, secure authentication systems, and modern frontend experiences using JavaScript, TypeScript, Node.js, Java, Spring Boot, Angular, and React.</p>
   <h2>Technical Skills</h2>
   <ul>
     <li><strong>Languages:</strong> JavaScript, TypeScript, Java, Python, C++, SQL</li>
