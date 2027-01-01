@@ -1220,6 +1220,58 @@
         links: {
           github: 'https://github.com/abanoubkerols/video_game_clip_store_with_ANGULAR'
         }
+      },
+      {
+        id: 'the-city-developments',
+        number: '09',
+        title: 'The City Developments — Real Estate Platform & Admin CMS',
+        shortTitle: 'The City Developments',
+        category: 'fullstack',
+        categoryLabel: 'Full Stack & Admin CMS',
+        status: 'Verified GitHub Repo',
+        statusType: 'verified',
+        stack: ['Node.js', 'Express', 'Supabase', 'PostgreSQL', 'JWT', 'bcryptjs', 'Tailwind CSS', 'Chart.js', 'Vercel'],
+        summary: 'Full-stack Arabic (RTL) real estate platform for The City Developments featuring project browsing, interactive floor-distribution charts, client inquiry storage, and a JWT-protected Admin CMS powered by Supabase (PostgreSQL) and Vercel Serverless Functions.',
+        problem: 'Real estate companies need a responsive showcase for buyers to filter projects by city and status, alongside a private CMS allowing non-technical admins to manage projects, spotlight listings, media, leadership, site settings, and client inquiries without editing code.',
+        contribution: 'Architected and built the complete Express backend (controllers, routes, auth & error-handling middleware), Supabase PostgreSQL schema with Row Level Security (RLS), Arabic RTL public website, full-featured /admin CMS dashboard, and Vercel serverless deployment setup.',
+        features: [
+          'Responsive Arabic (RTL) public site covering projects, investment concept, leadership, values, and inquiry submission.',
+          'Project search and filtering by city/status with detailed modal and Chart.js floor distribution chart.',
+          'Protected /admin CMS authenticated via JWT stored in httpOnly cookies with bcryptjs password hashing.',
+          'Full project CRUD, Spotlight toggle, client-side compressed image upload, and dynamic floor/area rows.',
+          'Inquiry tracking workflow (New / Contacted / Closed) with direct phone and mailto: contact links.',
+          'Admin account settings with current-password confirmation and automatic session renewal.',
+          'One-click full JSON backup export and Chart.js overview analytics.'
+        ],
+        architectureSteps: [
+          { layer: 'Frontend (public/)', detail: 'Vanilla JS, HTML5, Tailwind CSS, Lucide Icons, and Chart.js split cleanly across public.js, admin.js, and a unified api.js REST client.' },
+          { layer: 'Express & Vercel API', detail: 'Layered Node.js/Express backend (routes → controllers → middleware) deployed via api/index.js and vercel.json serverless routing with Helmet, CORS, and cookie-parser.' },
+          { layer: 'Supabase (PostgreSQL)', detail: 'Cloud PostgreSQL database with schema.sql, migrations, Row Level Security (RLS), and server-side service_role access kept strictly inside backend environment variables.' }
+        ],
+        apiEndpoints: [
+          { method: 'POST', path: '/api/auth/login', auth: 'Public', desc: 'Verify admin credentials and issue JWT in httpOnly cookie.' },
+          { method: 'GET', path: '/api/auth/me', auth: 'JWT Cookie', desc: 'Fetch current authenticated admin profile.' },
+          { method: 'PUT', path: '/api/auth/account', auth: 'JWT Cookie', desc: 'Update name, email, or password with session renewal.' },
+          { method: 'GET', path: '/api/projects', auth: 'Public', desc: 'List projects with city and status filters.' },
+          { method: 'POST', path: '/api/projects', auth: 'JWT Cookie', desc: 'Create a project with dynamic floor distributions.' },
+          { method: 'PATCH', path: '/api/projects/:id/spotlight', auth: 'JWT Cookie', desc: 'Mark a project as the featured spotlight listing.' },
+          { method: 'POST', path: '/api/inquiries', auth: 'Public', desc: 'Save customer inquiry directly to PostgreSQL.' },
+          { method: 'PATCH', path: '/api/inquiries/:id/status', auth: 'JWT Cookie', desc: 'Update inquiry status (New / Contacted / Closed).' },
+          { method: 'GET', path: '/api/settings/backup', auth: 'JWT Cookie', desc: 'Download full JSON backup of site data.' }
+        ],
+        securityNotes: [
+          'Admin authentication stores signed JWTs inside httpOnly cookies with passwords hashed using bcryptjs.',
+          'Supabase Row Level Security (RLS) is enabled, and the service_role key stays strictly in server-side environment variables — never exposed to frontend code.',
+          'Express middleware stack includes Helmet security headers, CORS configuration, and centralized error handling.'
+        ],
+        challenges: [
+          'Supporting both local Node.js execution (server.js) and Vercel Serverless deployment (api/index.js + vercel.json) from the same Express app.',
+          'Compressing uploaded project images in the browser before persisting them so the CMS stays responsive without heavy backend processing.'
+        ],
+        links: {
+          github: 'https://github.com/abanoubkerols/TheCityDevelopments',
+          demo: 'https://the-city-developments.vercel.app/'
+        }
       }
     ];
 
