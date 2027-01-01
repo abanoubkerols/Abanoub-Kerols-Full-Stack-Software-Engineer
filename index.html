@@ -1919,6 +1919,451 @@
           { title: 'Why Constructor Injection Wins', body: 'Dependencies become explicit, fields can be readonly/final, missing providers fail fast at startup, and unit tests can pass mock implementations directly without fighting global state.' },
           { title: 'Scope Awareness Prevents Bugs', body: 'Because singletons are shared across requests (NestJS/Spring) or across the app (Angular root), never store mutable per-user state on a singleton service instance.' }
         ]
+      },
+      {
+        id: 'message-brokers',
+        tab: 'Message Brokers',
+        title: 'Message Broker Architecture (General Pattern)',
+        subtitle: 'Decoupled async communication: Producers, Routing, Durable Queues/Topics, ACKs & DLQ',
+        badge: 'RabbitMQ · Kafka · Redis',
+        svg: `
+          <svg viewBox="0 0 960 310" class="svg-diagram w-full min-w-[760px] h-auto" role="img" aria-label="Message Broker Architecture Diagram">
+            <defs>
+              <marker id="arr-mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+              <marker id="arr-mb-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A"/>
+              </marker>
+            </defs>
+
+            <!-- Producers -->
+            <rect x="20" y="76" width="164" height="128" rx="12" fill="rgba(16,185,129,0.06)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="102" y="108" text-anchor="middle" fill="#10B981" font-size="11" font-weight="600">PRODUCERS</text>
+            <text x="102" y="132" text-anchor="middle" fill="#F4F4F5" font-size="9.5">Orders / Users API</text>
+            <text x="102" y="152" text-anchor="middle" fill="#A1A1AA" font-size="8.8">Emit domain events</text>
+            <text x="102" y="172" text-anchor="middle" fill="#10B981" font-size="8.8">order.created</text>
+
+            <!-- Broker Container -->
+            <rect x="242" y="20" width="468" height="222" rx="14" fill="rgba(255,255,255,0.03)" stroke="#52525B" stroke-width="1.5"/>
+            <text x="476" y="44" text-anchor="middle" fill="#E4E4E7" font-size="11" font-weight="600">MESSAGE BROKER</text>
+
+            <rect x="262" y="72" width="150" height="114" rx="10" fill="#18181D" stroke="#10B981" stroke-opacity="0.75"/>
+            <text x="337" y="100" text-anchor="middle" fill="#10B981" font-size="10.2" font-weight="600">ROUTER</text>
+            <text x="337" y="122" text-anchor="middle" fill="#F4F4F5" font-size="9">Exchange / Topic</text>
+            <text x="337" y="142" text-anchor="middle" fill="#A1A1AA" font-size="8.5">Point-to-Point</text>
+            <text x="337" y="158" text-anchor="middle" fill="#A1A1AA" font-size="8.5">or Pub/Sub fanout</text>
+
+            <rect x="498" y="60" width="192" height="52" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="594" y="83" text-anchor="middle" fill="#F4F4F5" font-size="10" font-weight="600">Queue / Partition A</text>
+            <text x="594" y="99" text-anchor="middle" fill="#A1A1AA" font-size="8.5">Buffered · Durable</text>
+
+            <rect x="498" y="122" width="192" height="52" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="594" y="145" text-anchor="middle" fill="#F4F4F5" font-size="10" font-weight="600">Queue / Partition B</text>
+            <text x="594" y="161" text-anchor="middle" fill="#A1A1AA" font-size="8.5">Backpressure buffer</text>
+
+            <rect x="498" y="184" width="192" height="46" rx="8" fill="#18181D" stroke="#71717A" stroke-dasharray="4 3"/>
+            <text x="594" y="205" text-anchor="middle" fill="#F4F4F5" font-size="9.5" font-weight="600">Dead Letter Queue</text>
+            <text x="594" y="220" text-anchor="middle" fill="#A1A1AA" font-size="8.3">Retries exhausted (DLQ)</text>
+
+            <!-- Consumers -->
+            <rect x="766" y="60" width="174" height="52" rx="10" fill="rgba(16,185,129,0.06)" stroke="#10B981" stroke-width="1.4"/>
+            <text x="853" y="83" text-anchor="middle" fill="#10B981" font-size="10" font-weight="600">Worker A</text>
+            <text x="853" y="99" text-anchor="middle" fill="#A1A1AA" font-size="8.5">ACK on success</text>
+
+            <rect x="766" y="122" width="174" height="52" rx="10" fill="rgba(16,185,129,0.06)" stroke="#10B981" stroke-width="1.4"/>
+            <text x="853" y="145" text-anchor="middle" fill="#10B981" font-size="10" font-weight="600">Worker B</text>
+            <text x="853" y="161" text-anchor="middle" fill="#A1A1AA" font-size="8.5">Idempotent handler</text>
+
+            <!-- Comparison Strip -->
+            <rect x="20" y="256" width="298" height="42" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="169" y="281" text-anchor="middle" fill="#F4F4F5" font-size="9.2"><tspan fill="#10B981" font-weight="600">RabbitMQ:</tspan> Flexible routing · Task queues</text>
+
+            <rect x="331" y="256" width="298" height="42" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="480" y="281" text-anchor="middle" fill="#F4F4F5" font-size="9.2"><tspan fill="#10B981" font-weight="600">Kafka:</tspan> Event log · Replay · High throughput</text>
+
+            <rect x="642" y="256" width="298" height="42" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="791" y="281" text-anchor="middle" fill="#F4F4F5" font-size="9.2"><tspan fill="#10B981" font-weight="600">Redis:</tspan> Fast Pub/Sub &amp; lightweight Streams</text>
+
+            <!-- Arrows -->
+            <line x1="184" y1="136" x2="260" y2="136" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-mb)"/>
+            <text x="222" y="126" text-anchor="middle" fill="#10B981" font-size="8.5">Publish</text>
+            <line x1="412" y1="116" x2="496" y2="86" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-mb)"/>
+            <line x1="412" y1="140" x2="496" y2="148" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-mb)"/>
+            <line x1="690" y1="86" x2="764" y2="86" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-mb)"/>
+            <line x1="690" y1="148" x2="764" y2="148" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-mb)"/>
+            <line x1="766" y1="164" x2="692" y2="206" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-mb-muted)"/>
+            <text x="735" y="196" text-anchor="middle" fill="#A1A1AA" font-size="8">NACK</text>
+          </svg>
+        `,
+        notes: [
+          { title: 'Why Add a Broker?', body: 'Brokers absorb traffic spikes, decouple slow downstream tasks (emails, webhooks, reports), and prevent cascading failures when one worker restarts.' },
+          { title: 'Delivery Semantics & Idempotency', body: 'Most production brokers default to at-least-once delivery. Manual ACKs prevent message loss, while idempotent consumers handle safe retries.' },
+          { title: 'Pick the Right Tool', body: 'RabbitMQ excels at complex routing and job queues, Kafka shines for durable replayable event streams, and Redis fits lightweight real-time Pub/Sub.' }
+        ]
+      },
+      {
+        id: 'microservices',
+        tab: 'Microservices',
+        title: 'Production Microservices Architecture',
+        subtitle: 'Edge Gateway, bounded contexts, Outbox + Saga async events, resilience & observability',
+        badge: 'Distributed Systems',
+        svg: `
+          <svg viewBox="0 0 960 356" class="svg-diagram w-full min-w-[760px] h-auto" role="img" aria-label="Production Microservices Architecture Diagram">
+            <defs>
+              <marker id="arr-ms" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+              <marker id="arr-ms-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A"/>
+              </marker>
+            </defs>
+
+            <!-- Client + Edge -->
+            <rect x="16" y="76" width="118" height="96" rx="10" fill="#18181D" stroke="#52525B" stroke-width="1.4"/>
+            <text x="75" y="112" text-anchor="middle" fill="#F4F4F5" font-size="10.2" font-weight="600">Clients</text>
+            <text x="75" y="130" text-anchor="middle" fill="#A1A1AA" font-size="8.4">Web · Mobile</text>
+            <text x="75" y="148" text-anchor="middle" fill="#10B981" font-size="8">HTTPS / WS</text>
+
+            <!-- API Gateway -->
+            <rect x="176" y="34" width="176" height="182" rx="12" fill="rgba(16,185,129,0.06)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="264" y="60" text-anchor="middle" fill="#10B981" font-size="10.8" font-weight="600">API GATEWAY</text>
+            <text x="264" y="76" text-anchor="middle" fill="#A1A1AA" font-size="8">EDGE POLICY LAYER</text>
+            <line x1="194" y1="86" x2="334" y2="86" stroke="#10B981" stroke-opacity="0.25"/>
+            <text x="264" y="108" text-anchor="middle" fill="#F4F4F5" font-size="8.8">TLS &amp; Routing</text>
+            <text x="264" y="128" text-anchor="middle" fill="#F4F4F5" font-size="8.8">JWT Verify (Zero-Trust)</text>
+            <text x="264" y="148" text-anchor="middle" fill="#F4F4F5" font-size="8.8">Rate Limit (Redis)</text>
+            <text x="264" y="168" text-anchor="middle" fill="#F4F4F5" font-size="8.8">x-correlation-id</text>
+            <text x="264" y="192" text-anchor="middle" fill="#10B981" font-size="8.2">Timeouts · Circuit Breaker</text>
+
+            <!-- Bounded Context Services -->
+            <rect x="424" y="18" width="246" height="58" rx="10" fill="#18181D" stroke="#3F3F46" stroke-width="1.4"/>
+            <text x="547" y="42" text-anchor="middle" fill="#F4F4F5" font-size="10.2" font-weight="600">Auth &amp; Identity</text>
+            <text x="547" y="59" text-anchor="middle" fill="#A1A1AA" font-size="8.4">Sessions · RBAC · OAuth2</text>
+
+            <rect x="424" y="90" width="246" height="66" rx="10" fill="#18181D" stroke="#10B981" stroke-width="1.5"/>
+            <text x="547" y="114" text-anchor="middle" fill="#10B981" font-size="10.2" font-weight="600">Orders Service (Saga)</text>
+            <text x="547" y="131" text-anchor="middle" fill="#F4F4F5" font-size="8.4">Transactional Outbox Pattern</text>
+            <text x="547" y="146" text-anchor="middle" fill="#A1A1AA" font-size="8">Idempotency keys · Retry</text>
+
+            <rect x="424" y="170" width="246" height="58" rx="10" fill="#18181D" stroke="#3F3F46" stroke-width="1.4"/>
+            <text x="547" y="194" text-anchor="middle" fill="#F4F4F5" font-size="10.2" font-weight="600">Notifications &amp; Payments</text>
+            <text x="547" y="211" text-anchor="middle" fill="#A1A1AA" font-size="8.4">Event consumers · Webhooks</text>
+
+            <!-- Database-per-Service -->
+            <rect x="742" y="18" width="202" height="58" rx="10" fill="rgba(255,255,255,0.03)" stroke="#52525B"/>
+            <text x="843" y="42" text-anchor="middle" fill="#E4E4E7" font-size="9.8" font-weight="600">Auth DB (Isolated)</text>
+            <text x="843" y="59" text-anchor="middle" fill="#A1A1AA" font-size="8.2">PostgreSQL / MongoDB</text>
+
+            <rect x="742" y="90" width="202" height="66" rx="10" fill="rgba(255,255,255,0.03)" stroke="#52525B"/>
+            <text x="843" y="114" text-anchor="middle" fill="#E4E4E7" font-size="9.8" font-weight="600">Orders DB + Outbox</text>
+            <text x="843" y="131" text-anchor="middle" fill="#F4F4F5" font-size="8.2">Atomic write: order + event</text>
+            <text x="843" y="146" text-anchor="middle" fill="#A1A1AA" font-size="8">No cross-DB joins</text>
+
+            <rect x="742" y="170" width="202" height="58" rx="10" fill="rgba(255,255,255,0.03)" stroke="#52525B"/>
+            <text x="843" y="194" text-anchor="middle" fill="#E4E4E7" font-size="9.8" font-weight="600">Redis / Delivery Logs</text>
+            <text x="843" y="211" text-anchor="middle" fill="#A1A1AA" font-size="8.2">Idempotency &amp; retry state</text>
+
+            <!-- Async Event Bus -->
+            <rect x="176" y="246" width="768" height="44" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-dasharray="5 3"/>
+            <text x="560" y="266" text-anchor="middle" fill="#10B981" font-size="9.8" font-weight="600">ASYNC EVENT BUS  ·  MESSAGE BROKER (RabbitMQ / Kafka)</text>
+            <text x="560" y="281" text-anchor="middle" fill="#A1A1AA" font-size="8.4">order.created → payment.succeeded / payment.failed (Saga compensation) → DLQ on poison messages</text>
+
+            <!-- Observability & Platform Cross-Cutting Plane -->
+            <rect x="16" y="304" width="928" height="40" rx="10" fill="#141419" stroke="#52525B"/>
+            <text x="480" y="328" text-anchor="middle" fill="#E4E4E7" font-size="9.2">
+              <tspan fill="#10B981" font-weight="600">OBSERVABILITY &amp; OPS:</tspan>  OpenTelemetry Traces (traceId)  ·  Structured Logs  ·  Metrics  ·  /health Probes  ·  Containerized (Docker)
+            </text>
+
+            <!-- Sync Arrows -->
+            <line x1="134" y1="124" x2="174" y2="124" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-ms)"/>
+            <line x1="352" y1="90" x2="422" y2="47" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-ms)"/>
+            <line x1="352" y1="124" x2="422" y2="123" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-ms)"/>
+            <line x1="352" y1="158" x2="422" y2="199" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-ms-muted)"/>
+            <text x="387" y="114" text-anchor="middle" fill="#10B981" font-size="7.6">Sync</text>
+
+            <!-- Service -> DB -->
+            <line x1="670" y1="47" x2="740" y2="47" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-ms-muted)"/>
+            <line x1="670" y1="123" x2="740" y2="123" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-ms-muted)"/>
+            <line x1="670" y1="199" x2="740" y2="199" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-ms-muted)"/>
+
+            <!-- Outbox -> Event Bus -> Consumers -->
+            <line x1="843" y1="156" x2="843" y2="244" stroke="#10B981" stroke-width="1.4" marker-end="url(#arr-ms)"/>
+            <text x="868" y="200" text-anchor="start" fill="#10B981" font-size="7.4" opacity="0">x</text>
+            <line x1="547" y1="246" x2="547" y2="229" stroke="#10B981" stroke-width="1.4" marker-end="url(#arr-ms)"/>
+            <line x1="547" y1="156" x2="547" y2="244" stroke="#10B981" stroke-width="1.4" marker-end="url(#arr-ms)"/>
+          </svg>
+        `,
+        notes: [
+          { title: 'Sync vs Async + Resilience', body: 'Use sync HTTP/gRPC only when callers need an instant response — protected with timeouts, retries with backoff, and circuit breakers so one slow service cannot cascade.' },
+          { title: 'No Distributed DB Joins (Outbox & Saga)', body: 'Each service owns its database. Orders writes business data and an Outbox event atomically, then uses Saga compensating events if a downstream payment or reservation fails.' },
+          { title: 'Observability & Pragmatism', body: 'Propagate x-correlation-id / traceId across every hop so logs and traces stay connected. Never split prematurely — earn microservices after a modular monolith hits real scaling or team boundaries.' }
+        ]
+      },
+      {
+        id: 'layered-arch',
+        tab: 'Layered Arch',
+        title: 'Layered (N-Tier) Architecture',
+        subtitle: 'Clear separation of concerns with strict downward dependencies',
+        badge: 'NestJS · Spring · Express',
+        svg: `
+          <svg viewBox="0 0 960 280" class="svg-diagram w-full min-w-[760px] h-auto" role="img" aria-label="Layered Architecture Diagram">
+            <defs>
+              <marker id="arr-lay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+            </defs>
+
+            <!-- Layer 1 -->
+            <rect x="110" y="18" width="740" height="50" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="150" y="48" fill="#10B981" font-size="11" font-weight="600">1. PRESENTATION</text>
+            <text x="530" y="48" text-anchor="middle" fill="#F4F4F5" font-size="10">Controllers · Routes · DTO Validation · Guards · HTTP Status Codes</text>
+
+            <line x1="480" y1="68" x2="480" y2="82" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-lay)"/>
+
+            <!-- Layer 2 -->
+            <rect x="110" y="84" width="740" height="50" rx="10" fill="#18181D" stroke="#10B981" stroke-opacity="0.7" stroke-width="1.5"/>
+            <text x="150" y="114" fill="#10B981" font-size="11" font-weight="600">2. BUSINESS LOGIC</text>
+            <text x="530" y="114" text-anchor="middle" fill="#F4F4F5" font-size="10">Services · Domain Rules · Transactions · Password / Token Logic</text>
+
+            <line x1="480" y1="134" x2="480" y2="148" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-lay)"/>
+
+            <!-- Layer 3 -->
+            <rect x="110" y="150" width="740" height="50" rx="10" fill="#18181D" stroke="#52525B" stroke-width="1.5"/>
+            <text x="150" y="180" fill="#E4E4E7" font-size="11" font-weight="600">3. DATA ACCESS</text>
+            <text x="530" y="180" text-anchor="middle" fill="#F4F4F5" font-size="10">Repositories · Models / Schemas · Mongoose · JPA / Hibernate · SQL</text>
+
+            <line x1="480" y1="200" x2="480" y2="214" stroke="#71717A" stroke-width="1.6" marker-end="url(#arr-lay)"/>
+
+            <!-- Layer 4 -->
+            <rect x="110" y="216" width="740" height="46" rx="10" fill="rgba(255,255,255,0.03)" stroke="#52525B" stroke-width="1.5"/>
+            <text x="150" y="244" fill="#E4E4E7" font-size="11" font-weight="600">4. DATABASE</text>
+            <text x="530" y="244" text-anchor="middle" fill="#A1A1AA" font-size="10">MongoDB · PostgreSQL · MySQL · Redis (constraints, indexes, durability)</text>
+
+            <!-- Dependency arrow on left -->
+            <line x1="68" y1="30" x2="68" y2="246" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-lay)"/>
+            <text x="52" y="142" text-anchor="middle" fill="#A1A1AA" font-size="8.5" transform="rotate(-90 52 142)">Depends downward only</text>
+          </svg>
+        `,
+        notes: [
+          { title: 'Thin Controllers, Rich Services', body: 'Controllers handle HTTP parsing, DTO validation, and response codes only — business rules stay inside Services so they can be reused and unit-tested.' },
+          { title: 'Strict Dependency Direction', body: 'Upper layers call lower layers, never the reverse. Repositories know nothing about HTTP requests or Express/NestJS response objects.' },
+          { title: 'Easy Swap & Maintenance', body: 'Isolating Data Access lets you refine queries, add caching, or change storage details without rewriting business rules or API routes.' }
+        ]
+      },
+      {
+        id: 'bff',
+        tab: 'BFF',
+        title: 'Backend for Frontend (BFF) Pattern',
+        subtitle: 'Tailored aggregation layers serving Web, Mobile, and Admin clients cleanly',
+        badge: 'API Composition',
+        svg: `
+          <svg viewBox="0 0 960 280" class="svg-diagram w-full min-w-[760px] h-auto" role="img" aria-label="Backend for Frontend Architecture Diagram">
+            <defs>
+              <marker id="arr-bff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+              <marker id="arr-bff-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A"/>
+              </marker>
+            </defs>
+
+            <!-- Clients -->
+            <rect x="24" y="34" width="176" height="60" rx="10" fill="#18181D" stroke="#52525B"/>
+            <text x="112" y="60" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Web App</text>
+            <text x="112" y="77" text-anchor="middle" fill="#A1A1AA" font-size="8.6">Angular / React / Next.js</text>
+
+            <rect x="24" y="110" width="176" height="60" rx="10" fill="#18181D" stroke="#52525B"/>
+            <text x="112" y="136" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Mobile App</text>
+            <text x="112" y="153" text-anchor="middle" fill="#A1A1AA" font-size="8.6">iOS / Android</text>
+
+            <rect x="24" y="186" width="176" height="60" rx="10" fill="#18181D" stroke="#52525B"/>
+            <text x="112" y="212" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">Admin Dashboard</text>
+            <text x="112" y="229" text-anchor="middle" fill="#A1A1AA" font-size="8.6">Internal RBAC views</text>
+
+            <!-- BFF Layer -->
+            <rect x="294" y="34" width="228" height="60" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="408" y="60" text-anchor="middle" fill="#10B981" font-size="10.5" font-weight="600">Web BFF</text>
+            <text x="408" y="77" text-anchor="middle" fill="#F4F4F5" font-size="8.5">HttpOnly cookies · Rich DTOs</text>
+
+            <rect x="294" y="110" width="228" height="60" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="408" y="136" text-anchor="middle" fill="#10B981" font-size="10.5" font-weight="600">Mobile BFF</text>
+            <text x="408" y="153" text-anchor="middle" fill="#F4F4F5" font-size="8.5">Compact JSON · Fewer calls</text>
+
+            <rect x="294" y="186" width="228" height="60" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="408" y="212" text-anchor="middle" fill="#10B981" font-size="10.5" font-weight="600">Admin BFF</text>
+            <text x="408" y="229" text-anchor="middle" fill="#F4F4F5" font-size="8.5">Analytics · Bulk operations</text>
+
+            <!-- Shared Downstream Services -->
+            <rect x="626" y="24" width="310" height="232" rx="14" fill="rgba(255,255,255,0.03)" stroke="#52525B" stroke-width="1.5"/>
+            <text x="781" y="48" text-anchor="middle" fill="#E4E4E7" font-size="11" font-weight="600">DOWNSTREAM SERVICES</text>
+
+            <rect x="652" y="66" width="258" height="48" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="781" y="95" text-anchor="middle" fill="#F4F4F5" font-size="10">Auth &amp; Identity Service</text>
+
+            <rect x="652" y="126" width="258" height="48" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="781" y="155" text-anchor="middle" fill="#F4F4F5" font-size="10">Orders &amp; Payments Service</text>
+
+            <rect x="652" y="186" width="258" height="48" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="781" y="215" text-anchor="middle" fill="#F4F4F5" font-size="10">Catalog &amp; Users Service</text>
+
+            <!-- Arrows -->
+            <line x1="200" y1="64" x2="292" y2="64" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-bff)"/>
+            <line x1="200" y1="140" x2="292" y2="140" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-bff)"/>
+            <line x1="200" y1="216" x2="292" y2="216" stroke="#10B981" stroke-width="1.5" marker-end="url(#arr-bff)"/>
+
+            <line x1="522" y1="64" x2="650" y2="90" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-bff-muted)"/>
+            <line x1="522" y1="140" x2="650" y2="150" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-bff-muted)"/>
+            <line x1="522" y1="216" x2="650" y2="210" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-bff-muted)"/>
+          </svg>
+        `,
+        notes: [
+          { title: 'Solves Over/Under-Fetching', body: 'Each client gets exactly the shape it needs in one round-trip — mobile receives compact payloads while web receives richer views.' },
+          { title: 'Client-Specific Security', body: 'A Web BFF can terminate tokens in HttpOnly cookies cleanly (reducing browser token exposure) while calling internal APIs over private networking.' },
+          { title: 'Keep Business Rules Out', body: 'BFFs aggregate and adapt responses for a UI — core domain logic still belongs inside the underlying services to avoid duplicating rules.' }
+        ]
+      },
+      {
+        id: 'jvm',
+        tab: 'JVM',
+        title: 'How the Java Virtual Machine (JVM) Works',
+        subtitle: 'From .java source to bytecode, Class Loader, Memory Areas, JIT Compiler & GC',
+        badge: 'Java Internals',
+        svg: `
+          <svg viewBox="0 0 960 300" class="svg-diagram w-full min-w-[760px] h-auto" role="img" aria-label="JVM Architecture Diagram">
+            <defs>
+              <marker id="arr-jvm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+            </defs>
+
+            <!-- Compile step -->
+            <rect x="20" y="92" width="136" height="114" rx="10" fill="#18181D" stroke="#52525B"/>
+            <text x="88" y="122" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">.java Source</text>
+            <text x="88" y="148" text-anchor="middle" fill="#10B981" font-size="9.5">↓ javac</text>
+            <text x="88" y="174" text-anchor="middle" fill="#F4F4F5" font-size="10.5" font-weight="600">.class Bytecode</text>
+            <text x="88" y="192" text-anchor="middle" fill="#A1A1AA" font-size="8.2">Platform-independent</text>
+
+            <!-- JVM Boundary -->
+            <rect x="206" y="20" width="734" height="260" rx="14" fill="rgba(16,185,129,0.04)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="573" y="46" text-anchor="middle" fill="#10B981" font-size="11.5" font-weight="600">JAVA VIRTUAL MACHINE (JVM)</text>
+
+            <!-- Class Loader -->
+            <rect x="228" y="70" width="166" height="186" rx="10" fill="#18181D" stroke="#3F3F46"/>
+            <text x="311" y="98" text-anchor="middle" fill="#E4E4E7" font-size="10.2" font-weight="600">CLASS LOADER</text>
+            <text x="311" y="132" text-anchor="middle" fill="#F4F4F5" font-size="9.5">1. Loading</text>
+            <text x="311" y="160" text-anchor="middle" fill="#F4F4F5" font-size="9.5">2. Linking</text>
+            <text x="311" y="176" text-anchor="middle" fill="#A1A1AA" font-size="8.2">(Verify · Prepare · Resolve)</text>
+            <text x="311" y="206" text-anchor="middle" fill="#F4F4F5" font-size="9.5">3. Initialization</text>
+
+            <!-- Runtime Data Areas -->
+            <rect x="424" y="70" width="248" height="186" rx="10" fill="#18181D" stroke="#10B981" stroke-opacity="0.7"/>
+            <text x="548" y="96" text-anchor="middle" fill="#10B981" font-size="10.2" font-weight="600">RUNTIME DATA AREAS</text>
+
+            <rect x="442" y="110" width="212" height="36" rx="6" fill="#0F0F13" stroke="#3F3F46"/>
+            <text x="548" y="132" text-anchor="middle" fill="#F4F4F5" font-size="9">Method Area / Metaspace (shared)</text>
+
+            <rect x="442" y="154" width="212" height="38" rx="6" fill="#0F0F13" stroke="#10B981" stroke-opacity="0.6"/>
+            <text x="548" y="177" text-anchor="middle" fill="#10B981" font-size="9">Heap — Objects &amp; Arrays (GC)</text>
+
+            <rect x="442" y="200" width="212" height="42" rx="6" fill="#0F0F13" stroke="#3F3F46"/>
+            <text x="548" y="219" text-anchor="middle" fill="#F4F4F5" font-size="9">JVM Stacks &amp; PC Registers</text>
+            <text x="548" y="233" text-anchor="middle" fill="#A1A1AA" font-size="8">Per-thread frames &amp; locals</text>
+
+            <!-- Execution Engine -->
+            <rect x="702" y="70" width="216" height="186" rx="10" fill="#18181D" stroke="#3F3F46"/>
+            <text x="810" y="98" text-anchor="middle" fill="#E4E4E7" font-size="10.2" font-weight="600">EXECUTION ENGINE</text>
+
+            <rect x="720" y="114" width="180" height="38" rx="6" fill="#0F0F13" stroke="#3F3F46"/>
+            <text x="810" y="137" text-anchor="middle" fill="#F4F4F5" font-size="9.2">Interpreter (fast startup)</text>
+
+            <rect x="720" y="160" width="180" height="40" rx="6" fill="#0F0F13" stroke="#10B981" stroke-opacity="0.6"/>
+            <text x="810" y="179" text-anchor="middle" fill="#10B981" font-size="9.2">JIT Compiler (HotSpot)</text>
+            <text x="810" y="192" text-anchor="middle" fill="#A1A1AA" font-size="8">Compiles hot paths → native</text>
+
+            <rect x="720" y="208" width="180" height="34" rx="6" fill="#0F0F13" stroke="#3F3F46"/>
+            <text x="810" y="229" text-anchor="middle" fill="#F4F4F5" font-size="9.2">Garbage Collector (G1 / ZGC)</text>
+
+            <!-- Arrows -->
+            <line x1="156" y1="150" x2="226" y2="150" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-jvm)"/>
+            <line x1="394" y1="163" x2="422" y2="163" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-jvm)"/>
+            <line x1="672" y1="163" x2="700" y2="163" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-jvm)"/>
+          </svg>
+        `,
+        notes: [
+          { title: 'Write Once, Run Anywhere', body: 'javac compiles source into portable bytecode (.class). Each OS runs its own JVM that interprets or JIT-compiles that bytecode into native machine instructions.' },
+          { title: 'Heap vs Thread Stacks', body: 'Every Java thread gets its own isolated JVM Stack for method frames and primitives, while Objects live on the shared Heap managed by the Garbage Collector.' },
+          { title: 'Why HotSpot Gets Faster', body: 'The Interpreter starts executing immediately, while the JIT compiler profiles frequently called "hot" methods and compiles them directly into optimized machine code.' }
+        ]
+      },
+      {
+        id: 'mcp',
+        tab: 'MCP',
+        title: 'Model Context Protocol (MCP)',
+        subtitle: 'Standardized JSON-RPC bridge connecting AI Hosts to external Tools, Resources & Prompts',
+        badge: 'AI Systems',
+        svg: `
+          <svg viewBox="0 0 960 280" class="svg-diagram w-full min-w-[760px] h-auto" role="img" aria-label="Model Context Protocol Architecture Diagram">
+            <defs>
+              <marker id="arr-mcp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+              </marker>
+              <marker id="arr-mcp-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A"/>
+              </marker>
+            </defs>
+
+            <!-- Host App -->
+            <rect x="20" y="54" width="230" height="172" rx="12" fill="rgba(255,255,255,0.03)" stroke="#52525B" stroke-width="1.5"/>
+            <text x="135" y="82" text-anchor="middle" fill="#E4E4E7" font-size="11" font-weight="600">MCP HOST (AI APP)</text>
+            <text x="135" y="102" text-anchor="middle" fill="#A1A1AA" font-size="8.8">IDE · Chat UI · Agent</text>
+            <rect x="42" y="122" width="186" height="82" rx="8" fill="#18181D" stroke="#10B981" stroke-opacity="0.75"/>
+            <text x="135" y="152" text-anchor="middle" fill="#10B981" font-size="10.5" font-weight="600">MCP Client</text>
+            <text x="135" y="172" text-anchor="middle" fill="#F4F4F5" font-size="8.8">Discovers capabilities</text>
+            <text x="135" y="188" text-anchor="middle" fill="#A1A1AA" font-size="8.5">1:1 stateful session</text>
+
+            <!-- MCP Server -->
+            <rect x="380" y="34" width="276" height="212" rx="12" fill="rgba(16,185,129,0.06)" stroke="#10B981" stroke-width="1.5"/>
+            <text x="518" y="60" text-anchor="middle" fill="#10B981" font-size="11" font-weight="600">MCP SERVER</text>
+
+            <rect x="404" y="78" width="228" height="44" rx="8" fill="#18181D" stroke="#10B981" stroke-opacity="0.6"/>
+            <text x="518" y="98" text-anchor="middle" fill="#F4F4F5" font-size="10" font-weight="600">Tools (Model-Controlled)</text>
+            <text x="518" y="113" text-anchor="middle" fill="#A1A1AA" font-size="8.3">Typed actions with JSON Schema</text>
+
+            <rect x="404" y="132" width="228" height="44" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="518" y="152" text-anchor="middle" fill="#F4F4F5" font-size="10" font-weight="600">Resources (App-Controlled)</text>
+            <text x="518" y="167" text-anchor="middle" fill="#A1A1AA" font-size="8.3">Read-only URIs, docs &amp; rows</text>
+
+            <rect x="404" y="186" width="228" height="44" rx="8" fill="#18181D" stroke="#3F3F46"/>
+            <text x="518" y="206" text-anchor="middle" fill="#F4F4F5" font-size="10" font-weight="600">Prompts (User-Controlled)</text>
+            <text x="518" y="221" text-anchor="middle" fill="#A1A1AA" font-size="8.3">Reusable workflow templates</text>
+
+            <!-- External Systems -->
+            <rect x="740" y="48" width="198" height="54" rx="10" fill="#18181D" stroke="#3F3F46"/>
+            <text x="839" y="79" text-anchor="middle" fill="#F4F4F5" font-size="10">Databases &amp; Files</text>
+
+            <rect x="740" y="114" width="198" height="54" rx="10" fill="#18181D" stroke="#3F3F46"/>
+            <text x="839" y="145" text-anchor="middle" fill="#F4F4F5" font-size="10">GitHub · Slack · APIs</text>
+
+            <rect x="740" y="180" width="198" height="54" rx="10" fill="#18181D" stroke="#3F3F46"/>
+            <text x="839" y="211" text-anchor="middle" fill="#F4F4F5" font-size="10">Internal Microservices</text>
+
+            <!-- Transport Arrows -->
+            <line x1="250" y1="138" x2="378" y2="138" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-mcp)"/>
+            <line x1="378" y1="158" x2="250" y2="158" stroke="#10B981" stroke-width="1.6" marker-end="url(#arr-mcp)"/>
+            <text x="314" y="126" text-anchor="middle" fill="#10B981" font-size="8.8" font-weight="600">JSON-RPC 2.0</text>
+            <text x="314" y="176" text-anchor="middle" fill="#A1A1AA" font-size="8.2">stdio / Streamable HTTP</text>
+
+            <line x1="656" y1="98" x2="738" y2="75" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-mcp-muted)"/>
+            <line x1="656" y1="141" x2="738" y2="141" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-mcp-muted)"/>
+            <line x1="656" y1="184" x2="738" y2="207" stroke="#71717A" stroke-width="1.4" marker-end="url(#arr-mcp-muted)"/>
+          </svg>
+        `,
+        notes: [
+          { title: 'USB-C for AI Integrations', body: 'Instead of building custom N×M connectors for every AI app and every API, one MCP Server works across any MCP-compatible Host.' },
+          { title: 'Three Core Primitives', body: 'Tools execute actions, Resources supply read-only context, and Prompts standardize repeatable instructions — each validated with explicit schemas.' },
+          { title: 'Security Boundary Matters', body: 'The Host keeps users in control of approvals, while remote MCP servers enforce standard authentication (such as OAuth2) and least-privilege scopes.' }
+        ]
       }
     ];
 
